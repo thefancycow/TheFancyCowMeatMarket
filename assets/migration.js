@@ -1,3 +1,18 @@
+const stickyHeader = document.querySelector("#et-boc > header.et-l--header");
+
+if (stickyHeader) {
+    function updateHeaderSize() {
+        const compact = stickyHeader.classList.contains("migration-header-compact");
+        // Leave enough distance to absorb the header's change in height.
+        const threshold = compact ? 1 : Math.max(1, stickyHeader.offsetHeight * 0.15);
+        stickyHeader.classList.toggle("migration-header-compact", window.scrollY > threshold);
+    }
+
+    window.addEventListener("scroll", updateHeaderSize, {passive: true});
+    window.addEventListener("pageshow", updateHeaderSize);
+    updateHeaderSize();
+}
+
 document.querySelectorAll(".et_pb_accordion").forEach((accordion) => {
     const items = Array.from(accordion.querySelectorAll(".et_pb_accordion_item"));
     function setExpanded(item, open) {
