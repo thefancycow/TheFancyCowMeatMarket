@@ -1,0 +1,231 @@
+/* ========================================
+   Effect Card CSS
+   Version 1.0.0
+   All visual effects for cards
+   ======================================== */
+
+/* ========================================
+   CSS Variables (Defaults)
+   ======================================== */
+:root {
+  /* Effect Colors */
+  --effect-card-color: #5227ff;
+  --effect-card-color-alt: #ff9ffc;
+
+  /* Card Styling */
+  --effect-card-bg: rgba(15, 15, 15, 0.9);
+  --effect-card-border: rgba(255, 255, 255, 0.1);
+  --effect-card-radius: 16px;
+
+  /* Animation */
+  --effect-card-transition: all 0.3s ease;
+}
+
+/* ========================================
+   Base Card Styles
+   ======================================== */
+.effect-card {
+  position: relative;
+  overflow: visible;
+  isolation: isolate;
+}
+
+/* ========================================
+   Canvas Styles
+   ======================================== */
+.effect-card-canvas {
+  display: block;
+}
+
+.effect-card-canvas.effect-card-electric-border {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.effect-card-canvas.effect-card-webgl {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+/* ========================================
+   Content Container
+   ======================================== */
+.effect-card-content {
+  position: relative;
+  z-index: 10;
+  padding: 24px;
+  height: 100%;
+}
+
+/* ========================================
+   Electric Border Glow Layers
+   ======================================== */
+.effect-card[data-effect-type="electric-border"] {
+  --electric-border-color: var(--effect-card-color);
+}
+
+.effect-card[data-effect-type="electric-border"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  border: 2px solid var(--electric-border-color);
+  opacity: 0.6;
+  filter: blur(1px);
+}
+
+.effect-card[data-effect-type="electric-border"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  border: 2px solid var(--electric-border-color);
+  filter: blur(4px);
+}
+
+/* Additional glow layer */
+.effect-card[data-effect-type="electric-border"] .effect-card-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  transform: scale(1.1);
+  opacity: 0.3;
+  filter: blur(32px);
+  background: linear-gradient(
+    -30deg,
+    var(--electric-border-color),
+    transparent,
+    var(--electric-border-color)
+  );
+}
+
+/* ========================================
+   Lightning Effect Styles
+   ======================================== */
+.effect-card[data-effect-type="lightning"] {
+  background: #000;
+}
+
+.effect-card[data-effect-type="lightning"] .effect-card-canvas {
+  mix-blend-mode: screen;
+}
+
+/* ========================================
+   Light Pillar Effect Styles
+   ======================================== */
+.effect-card[data-effect-type="light-pillar"] {
+  background: transparent;
+}
+
+.effect-card[data-effect-type="light-pillar"] .effect-card-canvas {
+  mix-blend-mode: screen;
+}
+
+/* ========================================
+   Floating Lines Effect Styles
+   ======================================== */
+.effect-card[data-effect-type="floating-lines"] {
+  background: #000;
+}
+
+.effect-card[data-effect-type="floating-lines"] .effect-card-canvas {
+  mix-blend-mode: screen;
+}
+
+/* ========================================
+   Disabled State
+   ======================================== */
+.effect-card[data-effect-disabled="true"] .effect-card-canvas {
+  display: none;
+}
+
+.effect-card[data-effect-disabled="true"]::before,
+.effect-card[data-effect-disabled="true"]::after {
+  display: none;
+}
+
+/* ========================================
+   Focus State (Accessibility)
+   ======================================== */
+.effect-card:focus-visible {
+  outline: 2px solid var(--effect-card-color);
+  outline-offset: 2px;
+}
+
+/* ========================================
+   Reduced Motion
+   ======================================== */
+@media (prefers-reduced-motion: reduce) {
+  .effect-card-canvas {
+    animation: none !important;
+  }
+
+  .effect-card::before,
+  .effect-card::after {
+    transition: none;
+  }
+}
+
+/* ========================================
+   Card Grid Layout Helper
+   ======================================== */
+.effect-card-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+/* ========================================
+   Utility Classes
+   ======================================== */
+.effect-card--no-bg {
+  background: transparent;
+  border: none;
+}
+
+.effect-card--dark {
+  --effect-card-bg: rgba(0, 0, 0, 0.95);
+  --effect-card-border: rgba(255, 255, 255, 0.05);
+}
+
+.effect-card--glass {
+  --effect-card-bg: rgba(255, 255, 255, 0.05);
+  --effect-card-border: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* ========================================
+   Blend Mode Variants
+   ======================================== */
+.effect-card--blend-screen .effect-card-canvas {
+  mix-blend-mode: screen;
+}
+
+.effect-card--blend-add .effect-card-canvas {
+  mix-blend-mode: plus-lighter;
+}
+
+.effect-card--blend-overlay .effect-card-canvas {
+  mix-blend-mode: overlay;
+}
+
+.effect-card--blend-normal .effect-card-canvas {
+  mix-blend-mode: normal;
+}

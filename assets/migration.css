@@ -1,0 +1,135 @@
+/* Local replacements for interactions formerly provided by WordPress plugins. */
+.migration-mobile { display: none; }
+@media (max-width: 767px) {
+    .et_pb_menu_1_tb_header .et_pb_menu_inner_container { display: none; }
+    .migration-mobile { display: block; position: relative; }
+    .migration-mobile summary { cursor: pointer; color: #581e0f; font-weight: 700; padding: .5rem; }
+    .migration-mobile nav {
+        position: absolute;
+        right: 0;
+        top: 100%;
+        z-index: 1000;
+        min-width: 9rem;
+        background: #fff;
+        box-shadow: 0 4px 16px #0003;
+    }
+    .migration-mobile nav a { display: block; padding: .42rem 1rem; color: #581e0f; }
+    .migration-mobile nav a[aria-current] { font-weight: 700; }
+}
+.et_pb_menu_0_tb_header .et_pb_menu__menu { display: flex; }
+.et_pb_menu_0_tb_header .et-menu { flex-wrap: wrap; }
+.et-waypoint { opacity: 1 !important; }
+.migration-form-note { padding-block: .65rem; }
+.migration-form-note a { color: inherit; text-decoration: underline; }
+.migration-contact-map iframe {
+    display: block;
+    width: 100%;
+    height: clamp(18rem, 50vw, 500px);
+    border: 0;
+}
+.migration-directions {
+    display: inline-block;
+    margin-top: .6rem;
+    color: #581e0f;
+    text-decoration: underline;
+}
+.et_pb_toggle_title[role="button"] { cursor: pointer; }
+.et_pb_toggle_content[hidden], .migration-gallery-item[hidden] { display: none !important; }
+
+.deg-gallery-container {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .5rem;
+}
+.deg-gallery-container img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.deg-gallery-container > * { width: auto !important; height: auto !important; }
+@media (max-width: 767px) {
+    .deg-gallery-container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.et_pb_group_carousel_track.migration-track {
+    display: flex;
+    gap: .8rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+}
+.et_pb_group_carousel_track.migration-testimonials-track {
+    overflow: clip;
+    scroll-snap-type: none;
+}
+.migration-track > .et_pb_group_carousel_slide { flex: 0 0 calc((100% - 1.6rem) / 3); scroll-snap-align: start; }
+@media (max-width: 767px) {
+    .migration-track > .et_pb_group_carousel_slide { flex-basis: 100%; }
+}
+.et_pb_gallery_fullwidth .et_pb_gallery_items { position: relative; }
+.et_pb_gallery_fullwidth .migration-gallery-item:not([hidden]) { display: block !important; opacity: 1; position: relative !important; }
+.et_pb_gallery_fullwidth .migration-gallery-item.migration-gallery-fading:not([hidden]) {
+    position: absolute !important;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+.et_pb_gallery_fullwidth { position: relative; }
+.migration-gallery-controls {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+.migration-gallery-controls button {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #0007;
+    color: #fff;
+    opacity: 0;
+    cursor: pointer;
+    transition: opacity 160ms ease;
+}
+.migration-gallery-prev { left: .65rem; }
+.migration-gallery-next { right: .65rem; }
+.migration-gallery-controls button::before {
+    content: "";
+    width: .7rem;
+    height: .7rem;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+}
+.migration-gallery-prev::before { transform: rotate(135deg); }
+.migration-gallery-next::before { transform: rotate(-45deg); }
+.et_pb_gallery_fullwidth:hover .migration-gallery-controls button,
+.et_pb_gallery_fullwidth:focus-within .migration-gallery-controls button {
+    opacity: 1;
+    pointer-events: auto;
+}
+@media (hover: none) {
+    .migration-gallery-controls button {
+        opacity: 1;
+        pointer-events: auto;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .migration-gallery-controls button { transition: none; }
+}
+.migration-mobile summary:focus-visible,
+.migration-gallery-controls button:focus-visible,
+.et_pb_toggle_title:focus-visible { outline: 2px solid #e40187; outline-offset: 3px; }
+
+/* Keep the shared navigation visible without taking it out of the page flow. */
+#page-container {
+    overflow-x: clip;
+}
+
+#et-boc > header.et-l--header {
+    position: sticky;
+    top: 0;
+    z-index: 100000;
+    background-color: #fff;
+}
