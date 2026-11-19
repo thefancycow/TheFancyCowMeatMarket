@@ -1,0 +1,14 @@
+/* Approximate look of the Awards & Prizes section, for the editor's preview pane. */
+body { margin: 0; font-family: Roboto, Arial, sans-serif; color: #000; background: #fff; }
+.preview-note { margin: 0; padding: .5rem 1rem; background: #f6f6f6; color: #353132; font-size: .85rem; }
+.awards-preview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; padding: 2rem 1rem; align-items: center; }
+@media (max-width: 600px) { .awards-preview { grid-template-columns: 1fr; } }
+.awards-preview img { display: block; width: 100%; height: auto; }
+.carousel-main { position: relative; }
+.carousel-count { position: absolute; right: .5rem; bottom: .5rem; padding: .15rem .6rem; border-radius: 999px; background: #0007; color: #fff; font-size: .8rem; }
+.carousel-thumbs { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; }
+.carousel-thumbs img { width: 56px; height: 56px; object-fit: cover; }
+.awards-preview h3 { margin: 0 0 .75rem; font: 2rem/1.2 Georgia, serif; color: #353132; }
+.awards-preview ul { margin: 0; padding-left: 1.2rem; }
+.awards-preview li { margin: .35rem 0; font-weight: 700; font-size: 1.1rem; }
+.empty { color: #656565; font-style: italic; }

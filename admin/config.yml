@@ -1,0 +1,36 @@
+# Sveltia CMS configuration: the editor opens at <site>/admin/
+backend:
+  name: github
+  repo: OWNER/REPO # TODO: replace with the GitHub account and repository name, e.g. fancycow/website
+  branch: main
+
+media_folder: assets/uploads # where new photos are saved
+public_folder: /assets/uploads # how pages refer to them (the build script makes this relative)
+
+collections:
+  - name: pages
+    label: Pages
+    files:
+      - name: home
+        label: Home page
+        file: content/home.json
+        fields:
+          - label: Photo carousel
+            name: gallery
+            widget: list
+            label_singular: photo
+            summary: "{{fields.alt}}"
+            hint: "Add, remove or drag photos to reorder. The carousel shows them in this order."
+            fields:
+              - { label: Photo, name: image, widget: image }
+              - { label: "Describe the photo", name: alt, widget: text, hint: "A sentence about what the photo shows, for visitors who cannot see it." }
+              - { label: Resized versions, name: srcset, widget: hidden, required: false }
+          - { label: Awards heading, name: awards_heading, widget: string }
+          - label: Awards
+            name: awards
+            widget: list
+            label_singular: award
+            summary: "{{fields.text}}"
+            hint: "One line per award. Add new awards at the end or drag them into place."
+            fields:
+              - { label: Award, name: text, widget: string }

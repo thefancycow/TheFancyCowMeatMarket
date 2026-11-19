@@ -1,0 +1,38 @@
+{
+  "gallery": [
+    {
+      "image": "/assets/uploads/Resized_20250723_1212480-08cbaaa4d7.jpeg",
+      "alt": "A man and woman dressed in Western attire proudly hold awards while standing outdoors in a landscaped area. The man wears a cowboy hat and a patterned shirt, while the woman sports a stylish black fringe dress and cowboy boots. Both are smiling, showcasing their achievements in a celebratory setting.",
+      "srcset": "./assets/uploads/Resized_20250723_1212480-08cbaaa4d7.jpeg 481w, ./assets/uploads/Resized_20250723_1212480-480x789-4d1e4461ba.jpeg 480w"
+    },
+    {
+      "image": "/assets/uploads/IMG_9071-41f58ebc97.jpeg",
+      "alt": "Group of six women dressed in stylish Western attire, including cowboy hats and boots, posing together in a chic interior space with a \"Cattle Crossing\" sign in the background. The women are showcasing a variety of outfits, from casual to elegant, reflecting a modern country fashion aesthetic.",
+      "srcset": "./assets/uploads/IMG_9071-41f58ebc97.jpeg 1536w, ./assets/uploads/IMG_9071-1280x1707-99cead0cbc.jpeg 1280w, ./assets/uploads/IMG_9071-980x1307-c489f4b2f1.jpeg 980w, ./assets/uploads/IMG_9071-480x640-c589ba127b.jpeg 480w"
+    },
+    {
+      "image": "/assets/uploads/Attachment-5fa0170c71.jpeg",
+      "alt": "Group photo of award recipients and attendees at a local recognition event, featuring individuals holding plaques for achievements in agriculture and community service, with a backdrop of American flags.",
+      "srcset": "./assets/uploads/Attachment-5fa0170c71.jpeg 1920w, ./assets/uploads/Attachment-1280x679-ebcd5126c3.jpeg 1280w, ./assets/uploads/Attachment-980x520-27b32c14eb.jpeg 980w, ./assets/uploads/Attachment-480x255-7246649697.jpeg 480w"
+    },
+    {
+      "image": "/assets/uploads/IMG_9082-087d3c223f.jpeg",
+      "alt": "Toddler sitting on a large pink ornate chair, holding a snack, with a curious expression, in a vibrant indoor setting.",
+      "srcset": "./assets/uploads/IMG_9082-087d3c223f.jpeg 1306w, ./assets/uploads/IMG_9082-1280x2007-d9fa978e5d.jpeg 1280w, ./assets/uploads/IMG_9082-980x1537-108cc6d525.jpeg 980w, ./assets/uploads/IMG_9082-480x753-8c007d805f.jpeg 480w"
+    },
+    {
+      "image": "/assets/uploads/IMG_9090-1-5bb7e5f14c.jpeg",
+      "alt": "A young boy in a black shirt stands next to a large inflatable cow mascot in a brightly decorated indoor space, featuring a pink throne and various items on display.",
+      "srcset": "./assets/uploads/IMG_9090-1-5bb7e5f14c.jpeg 1019w, ./assets/uploads/IMG_9090-1-980x1970-46eedcbe50.jpeg 980w, ./assets/uploads/IMG_9090-1-480x965-ee8ddabe2b.jpeg 480w"
+    }
+  ],
+  "awards_heading": "Awards & Prizes",
+  "awards": [
+    {
+      "text": "Area Conservation Farmer of the Year 2025"
+    },
+    {
+      "text": "Regional Conservation Farmer of the Year 2025"
+    }
+  ]
+}
