@@ -154,5 +154,143 @@ document.querySelectorAll(".et_pb_gallery_fullwidth").forEach((gallery) => {
         controls.append(control);
     }
     gallery.append(controls);
+
+    const viewer = document.createElement("dialog");
+    const photoLinks = slides.map((slide) => slide.querySelector("a[href]:has(img)"));
+    if (typeof viewer.showModal === "function" && photoLinks.every(Boolean)) {
+        viewer.className = "migration-photo-viewer";
+        viewer.setAttribute("aria-label", "Carousel photo");
+        let viewedIndex = 0;
+
+        function viewerButton(className, label, action) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = className;
+            button.setAttribute("aria-label", label);
+            button.addEventListener("click", action);
+            return button;
+        }
+
+        const frame = document.createElement("div");
+        frame.className = "migration-photo-frame";
+        let closing = false;
+        async function close() {
+            if (!viewer.open || closing) return;
+            if (reducedMotion.matches || typeof frame.animate !== "function") {
+                viewer.close();
+                return;
+            }
+
+            closing = true;
+            const exit = frame.animate([
+                {transform: "translate(0, 0) scale(1)"},
+                {transform: "translate(-6vw, -100vh) scale(.35)"},
+            ], {duration: 250, easing: "ease-in", fill: "forwards"});
+
+            try {
+                await exit.finished;
+            } finally {
+                viewer.close();
+                exit.cancel();
+                closing = false;
+            }
+        }
+        const closeButton = viewerButton("migration-photo-close", "Close photo", close);
+        closeButton.autofocus = true;
+        const nextPhoto = viewerButton("migration-photo-image", "Next photo",
+            () => displayPhoto(viewedIndex + 1));
+        const photo = document.createElement("img");
+        nextPhoto.append(photo);
+        frame.append(closeButton, nextPhoto);
+        viewer.append(frame);
+
+        function displayPhoto(next) {
+            if (closing) return;
+            viewedIndex = (next + photoLinks.length) % photoLinks.length;
+            const link = photoLinks[viewedIndex];
+            photo.alt = link.querySelector("img").alt;
+            photo.src = link.href;
+        }
+
+        for (const [direction, side, label] of [[-1, "prev", "Previous photo"], [1, "next", "Next photo"]]) {
+            viewer.append(viewerButton(`migration-photo-arrow migration-photo-${side}`, label,
+                () => displayPhoto(viewedIndex + direction)));
+        }
+
+        document.body.append(viewer);
+        viewer.addEventListener("click", (event) => {
+            if (event.target === viewer) close();
+        });
+        viewer.addEventListener("keydown", (event) => {
+            if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+                event.preventDefault();
+                displayPhoto(viewedIndex + (event.key === "ArrowLeft" ? -1 : 1));
+            }
+        });
+        viewer.addEventListener("cancel", (event) => {
+            event.preventDefault();
+            close();
+        });
+        viewer.addEventListener("close", () => showSlide(viewedIndex));
+
+        gallery.addEventListener("click", (event) => {
+            if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            const clicked = photoLinks.indexOf(event.target.closest(".et_pb_gallery_item a[href]"));
+            if (clicked === -1) return;
+
+            event.preventDefault();
+            window.clearTimeout(advanceTimer);
+            displayPhoto(clicked);
+            viewer.showModal();
+        });
+    }
+
     showSlide(0);
 });
+
+const newsletter = document.getElementById("newsletter-popup");
+
+if (newsletter && typeof newsletter.showModal === "function") {
+    const dismissalCookie = "fancy_cow_newsletter_dismissed";
+    const cookieLifetime = 30 * 24 * 60 * 60;
+    let shown = false;
+
+    function canAutoShow() {
+        return !shown && !document.cookie.split(";").some(
+            (cookie) => cookie.trim() === dismissalCookie + "=yes"
+        );
+    }
+
+    function openNewsletter() {
+        if (document.querySelector("dialog[open]")) return;
+        shown = true;
+        window.removeEventListener("scroll", maybeShowOnScroll);
+        newsletter.showModal();
+    }
+
+    function maybeShowNewsletter() {
+        if (canAutoShow()) openNewsletter();
+    }
+
+    function maybeShowOnScroll() {
+        const scrollableDistance = document.documentElement.scrollHeight - window.innerHeight;
+        if (scrollableDistance > 0 && window.scrollY >= scrollableDistance / 4) {
+            maybeShowNewsletter();
+        }
+    }
+
+    newsletter.querySelector(".newsletter-close").addEventListener("click", () => newsletter.close());
+    newsletter.addEventListener("close", () => {
+        document.cookie = `${dismissalCookie}=yes; Max-Age=${cookieLifetime}; Path=/; SameSite=Lax`;
+    });
+
+    for (const button of document.querySelectorAll(".newsletter-reopen")) {
+        button.hidden = false;
+        button.addEventListener("click", openNewsletter);
+    }
+
+    if (canAutoShow()) {
+        window.setTimeout(maybeShowNewsletter, 5000);
+        window.addEventListener("scroll", maybeShowOnScroll, {passive: true});
+    }
+}
