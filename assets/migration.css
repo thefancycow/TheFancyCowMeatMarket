@@ -58,8 +58,31 @@
     scroll-snap-type: none;
 }
 .migration-track > .et_pb_group_carousel_slide { flex: 0 0 calc((100% - 1.6rem) / 3); scroll-snap-align: start; }
+/* Divi sets flex: 0 0 33.333% via .et_pb_group_carousel.et_pb_group_carousel_slides_N, which
+   out-ranks the rule above. On phones show one full-width card, with the arrows overlaid
+   on the card edges instead of pushed outside the viewport. */
 @media (max-width: 767px) {
-    .migration-track > .et_pb_group_carousel_slide { flex-basis: 100%; }
+    .et_pb_group_carousel.et_pb_group_carousel .migration-track > .et_pb_group_carousel_slide {
+        flex: 0 0 100%;
+    }
+    .et_pb_group_carousel .migration-track > .et_pb_group_carousel_slide > .et_pb_group {
+        margin-inline: 0;
+        padding-inline: 1.25rem;
+        transform: none;
+    }
+    .et_pb_group_carousel.et_pb_group_carousel_arrows_outside .et_pb_group_carousel_arrow_prev {
+        transform: translateY(-50%) translateX(.4rem);
+    }
+    .et_pb_group_carousel.et_pb_group_carousel_arrows_outside .et_pb_group_carousel_arrow_next {
+        transform: translateY(-50%) translateX(-.4rem);
+    }
+    .et_pb_group_carousel .et_pb_group_carousel_arrow {
+        width: 40px;
+        height: 40px;
+        display: grid;
+        place-items: center;
+    }
+    .et_pb_group_carousel .et_pb_group_carousel_arrow .et-pb-icon { font-size: 28px; }
 }
 .et_pb_gallery_fullwidth .et_pb_gallery_items { position: relative; }
 .et_pb_gallery_fullwidth .migration-gallery-item:not([hidden]) { display: block !important; opacity: 1; position: relative !important; }
