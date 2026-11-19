@@ -2,11 +2,22 @@
 .migration-mobile { display: none; }
 @media (max-width: 767px) {
     .et_pb_menu_1_tb_header .et_pb_menu_inner_container { display: none; }
-    .migration-mobile { display: block; position: relative; }
+    /* The parent menu module is centered on phones; push the hamburger to the right edge. */
+    .migration-mobile {
+        display: block;
+        position: relative;
+        width: fit-content;
+        margin-left: auto;
+        align-self: flex-end;
+    }
+    /* Divi insets this menu 1em from the right; the hero image runs to the screen edge,
+       so drop the inset to line the icon up with it. */
+    #et-boc .et_pb_menu_1_tb_header.et_pb_menu { margin-right: 0 !important; }
+
     /* Pink hamburger icon; the "Menu" text stays in the DOM for screen readers. */
     .migration-mobile summary {
         display: grid;
-        place-items: center;
+        place-items: center end;
         width: 44px;
         height: 44px;
         cursor: pointer;
@@ -55,6 +66,12 @@
 /* Divi colors dropdown links with --gcid-heading-color (#383334); the owner wants black. */
 #et-boc .et_pb_menu.et_pb_menu .nav li ul.sub-menu a,
 #et-boc .et_pb_menu.et_pb_menu .et_mobile_menu a { color: #000 !important; }
+/* Divi only defines white-bg/pink-text for :hover. On touch screens :hover doesn't apply until
+   the tap is released, so mirror it on :active to get the same look while the button is pressed. */
+body #page-container .et_pb_section .preset--group--divi-button--divi-button--h1c8vfa--l25x2oe8u2:active {
+    background-color: var(--gcid-0xrdnuna5o);
+    color: var(--gcid-link-color) !important;
+}
 .et_pb_toggle_title[role="button"] { cursor: pointer; }
 .et_pb_toggle_content[hidden], .migration-gallery-item[hidden] { display: none !important; }
 
@@ -80,6 +97,17 @@
     scroll-snap-type: none;
 }
 .migration-track > .et_pb_group_carousel_slide { flex: 0 0 calc((100% - 1.6rem) / 3); scroll-snap-align: start; }
+/* Center the chevron inside the pink circle (Divi uses uneven padding and a baseline-aligned glyph). */
+.et_pb_group_carousel.et_pb_group_carousel .et_pb_group_carousel_arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+}
+.et_pb_group_carousel .et_pb_group_carousel_arrow .et-pb-icon { display: block; line-height: 1; }
 /* Divi sets flex: 0 0 33.333% via .et_pb_group_carousel.et_pb_group_carousel_slides_N, which
    out-ranks the rule above. On phones show one full-width card, with the arrows overlaid
    on the card edges instead of pushed outside the viewport. */
@@ -89,22 +117,21 @@
     }
     .et_pb_group_carousel .migration-track > .et_pb_group_carousel_slide > .et_pb_group {
         margin-inline: 0;
-        padding-inline: 1.25rem;
+        padding-inline: 1.25rem; /* arrows overlap only ~9px */
         transform: none;
     }
+    /* 36px circles straddle the card edge: 75% outside, 25% in the card's padding. */
     .et_pb_group_carousel.et_pb_group_carousel_arrows_outside .et_pb_group_carousel_arrow_prev {
-        transform: translateY(-50%) translateX(.4rem);
+        transform: translateY(-50%) translateX(-75%);
     }
     .et_pb_group_carousel.et_pb_group_carousel_arrows_outside .et_pb_group_carousel_arrow_next {
-        transform: translateY(-50%) translateX(-.4rem);
+        transform: translateY(-50%) translateX(75%);
     }
-    .et_pb_group_carousel .et_pb_group_carousel_arrow {
-        width: 40px;
-        height: 40px;
-        display: grid;
-        place-items: center;
+    .et_pb_group_carousel.et_pb_group_carousel .et_pb_group_carousel_arrow {
+        width: 36px;
+        height: 36px;
     }
-    .et_pb_group_carousel .et_pb_group_carousel_arrow .et-pb-icon { font-size: 28px; }
+    .et_pb_group_carousel .et_pb_group_carousel_arrow .et-pb-icon { font-size: 26px; }
 }
 .et_pb_gallery_fullwidth .et_pb_gallery_items { position: relative; }
 .et_pb_gallery_fullwidth .migration-gallery-item:not([hidden]) { display: block !important; opacity: 1; position: relative !important; }
