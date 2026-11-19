@@ -388,7 +388,8 @@ body #page-container .et_pb_section .preset--group--divi-button--divi-button--h1
     text-transform: uppercase;
     font-weight: 700;
 }
-.newsletter-panel .newsletter-preview-note { color: #eee; font-size: .85rem; }
+.newsletter-panel .newsletter-status { color: #eee; font-size: 1rem; min-height: 1.5em; margin: 0; }
+.newsletter-panel .newsletter-status:empty { display: none; }
 .newsletter-reopen {
     color: inherit;
     background: transparent;
@@ -403,4 +404,56 @@ body #page-container .et_pb_section .preset--group--divi-button--divi-button--h1
     .newsletter-photo { height: clamp(110px, 27dvh, 170px); }
     .newsletter-panel { font-size: 1rem; padding-top: 2rem; }
     .newsletter-fields { margin-top: 1rem; gap: .6rem; }
+}
+
+/* Footer signup: First Name, Last Name, Email, Sign-Up as four equal columns, like the original site. */
+.footer-signup-form { margin: 1rem 0 .5rem; }
+.footer-signup-form .footer-signup-fields {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .95rem;
+    align-items: stretch;
+    min-width: 0;
+    margin: 0;
+    border: 0;
+    padding: 0;
+}
+.footer-signup-form .footer-signup-fields input:not([type="hidden"]) {
+    width: 100%;
+    min-width: 0;
+    min-height: 52px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: .75rem .9rem;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+    color: #353132;
+    font: 1rem Roboto, Arial, sans-serif;
+    text-indent: 0;
+}
+.footer-signup-form .footer-signup-fields input::placeholder { color: #656565; }
+.footer-signup-form .footer-signup-fields button {
+    width: 100%;
+    min-height: 52px;
+    box-sizing: border-box;
+    padding: .5rem 1rem;
+    border: 3px solid #fff;
+    border-radius: 999px;
+    background: transparent;
+    color: #fff;
+    font: 700 1.1rem Roboto, Arial, sans-serif;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+.footer-signup-form .footer-signup-fields button:hover,
+.footer-signup-form .footer-signup-fields button:active { background: #fff; color: #e40187; }
+.footer-signup-form .footer-signup-fields button:disabled { opacity: .6; cursor: default; }
+.footer-signup-status { color: #fff; text-align: center; margin: 0; }
+.footer-signup-status:empty { display: none; }
+@media (max-width: 980px) {
+    .footer-signup-form .footer-signup-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+    .footer-signup-form .footer-signup-fields { grid-template-columns: 1fr; }
 }

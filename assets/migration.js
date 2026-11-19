@@ -248,11 +248,38 @@ document.querySelectorAll(".et_pb_gallery_fullwidth").forEach((gallery) => {
     showSlide(0);
 });
 
+const dismissalCookie = "fancy_cow_newsletter_dismissed";
+const cookieLifetime = 30 * 24 * 60 * 60;
+
+function rememberNewsletterDismissed() {
+    document.cookie = `${dismissalCookie}=yes; Max-Age=${cookieLifetime}; Path=/; SameSite=Lax`;
+}
+
+// Mailchimp signup forms: the popup on the home page and the footer on every page.
+document.querySelectorAll("form.newsletter-form").forEach((form) => {
+    const status = form.nextElementSibling;
+    form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        const submit = form.querySelector("button[type=submit]");
+        submit.disabled = true;
+        status.textContent = "Subscribing…";
+        try {
+            // no-cors: Mailchimp can't be read cross-origin, so we only learn that the request was sent.
+            await fetch(form.action, {method: "POST", mode: "no-cors", body: new URLSearchParams(new FormData(form))});
+            form.hidden = true;
+            status.textContent = "Thanks! Check your email to confirm your subscription.";
+            rememberNewsletterDismissed(); // don't pop up the signup for someone who just subscribed
+        } catch {
+            submit.disabled = false;
+            status.textContent = "Sorry, something went wrong. Please try again.";
+        }
+    });
+});
+
 const newsletter = document.getElementById("newsletter-popup");
 
 if (newsletter && typeof newsletter.showModal === "function") {
-    const dismissalCookie = "fancy_cow_newsletter_dismissed";
-    const cookieLifetime = 30 * 24 * 60 * 60;
     let shown = false;
 
     function canAutoShow() {
@@ -280,9 +307,7 @@ if (newsletter && typeof newsletter.showModal === "function") {
     }
 
     newsletter.querySelector(".newsletter-close").addEventListener("click", () => newsletter.close());
-    newsletter.addEventListener("close", () => {
-        document.cookie = `${dismissalCookie}=yes; Max-Age=${cookieLifetime}; Path=/; SameSite=Lax`;
-    });
+    newsletter.addEventListener("close", rememberNewsletterDismissed);
 
     for (const button of document.querySelectorAll(".newsletter-reopen")) {
         button.hidden = false;
