@@ -3,7 +3,26 @@
 @media (max-width: 767px) {
     .et_pb_menu_1_tb_header .et_pb_menu_inner_container { display: none; }
     .migration-mobile { display: block; position: relative; }
-    .migration-mobile summary { cursor: pointer; color: #581e0f; font-weight: 700; padding: .5rem; }
+    /* Pink hamburger icon; the "Menu" text stays in the DOM for screen readers. */
+    .migration-mobile summary {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        cursor: pointer;
+        list-style: none;
+        font-size: 0;
+        color: transparent;
+    }
+    .migration-mobile summary::-webkit-details-marker { display: none; }
+    .migration-mobile summary::before {
+        content: "";
+        width: 28px;
+        height: 3px;
+        border-radius: 2px;
+        background: #e40187;
+        box-shadow: 0 -9px #e40187, 0 9px #e40187;
+    }
     .migration-mobile nav {
         position: absolute;
         right: 0;
@@ -13,7 +32,7 @@
         background: #fff;
         box-shadow: 0 4px 16px #0003;
     }
-    .migration-mobile nav a { display: block; padding: .42rem 1rem; color: #581e0f; }
+    .migration-mobile nav a { display: block; padding: .42rem 1rem; color: #000; }
     .migration-mobile nav a[aria-current] { font-weight: 700; }
 }
 .et_pb_menu_0_tb_header .et_pb_menu__menu { display: flex; }
@@ -30,9 +49,12 @@
 .migration-directions {
     display: inline-block;
     margin-top: .6rem;
-    color: #581e0f;
+    color: #000;
     text-decoration: underline;
 }
+/* Divi colors dropdown links with --gcid-heading-color (#383334); the owner wants black. */
+#et-boc .et_pb_menu.et_pb_menu .nav li ul.sub-menu a,
+#et-boc .et_pb_menu.et_pb_menu .et_mobile_menu a { color: #000 !important; }
 .et_pb_toggle_title[role="button"] { cursor: pointer; }
 .et_pb_toggle_content[hidden], .migration-gallery-item[hidden] { display: none !important; }
 
