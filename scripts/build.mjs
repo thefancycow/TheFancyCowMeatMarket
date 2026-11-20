@@ -28,6 +28,39 @@ const link = (url, label) => {
 const para = (html, cls = "preFade fadeIn") => (html ? `<p class="${cls}">${html}</p>
 ` : "");
 
+// Links typed in the editor: full web addresses open in a new tab; "/about/" or "./about/" mean pages on this site.
+const linkHref = (url, prefix) => {
+    const u = String(url ?? "").trim();
+    if (isUrl(u)) return { href: esc(u), external: true };
+    if (/^(tel:|mailto:)/i.test(u)) return { href: esc(u), external: false };
+    if (/^(\/|\.\/|\.\.\/)/.test(u)) return { href: esc(u.startsWith("../") ? u : sitePath(u, prefix)), external: false };
+    return { href: "", external: false };
+};
+const plainLink = (url, text, prefix) => {
+    const { href, external } = linkHref(url, prefix);
+    return href && text ? `<a href="${href}"${external ? ' rel="noopener" target="_blank"' : ""}>${esc(text)}</a>` : "";
+};
+// A Divi button. Divi styled six of them by number, so each button on the page keeps its own number.
+// The hero button has its own Divi style (white pill); the others share the outlined style.
+const buttonPreset = (n) => (n === 0
+    ? "preset--group--divi-button--divi-button--h1c8vfa--l25x2oe8u2 preset--module--divi-button--default"
+    : "preset--group--divi-button--divi-button--hi917qs--default preset--module--divi-button--default");
+const anchor = (n, text, url, prefix) => {
+    const { href, external } = linkHref(url, prefix);
+    return href && text
+        ? `<a class="et_pb_button_${n} et_pb_button et_pb_bg_layout_dark et_pb_module et_flex_module ${buttonPreset(n)}" href="${href}"${external ? ' rel="noopener" target="_blank"' : ""}>${esc(text)}</a>`
+        : "";
+};
+const h3 = (t) => (t ? `<h3>${esc(t)}</h3>\n` : "");
+const spanParas = (text) => lines(text).split("<br/>").filter(Boolean).map((t) => `<p><span>${t}</span></p>\n`).join("");
+const picture = (n, p, prefix) => {
+    if (!p?.image) return "";
+    const src = esc(sitePath(p.image, prefix));
+    const srcset = resizedVersions(p) ? ` srcset="${esc(sitePathSrcset(p.srcset, prefix))}" sizes="(max-width: 980px) 100vw, 50vw"` : "";
+    return `<div class="et_pb_image_${n} et_pb_image et_pb_module et_flex_module"><span class="et_pb_image_wrap">` +
+        `<img alt="${esc(p.alt)}" decoding="async" loading="lazy" src="${src}"${srcset}/></span></div>`;
+};
+
 const renderers = {
     gallery: (home, prefix) => home.gallery.map((photo, i) => {
         const src = esc(sitePath(photo.image, prefix));
@@ -87,6 +120,54 @@ const renderers = {
             `</div></div>`;
     }).join(""),
 
+    // ---- Home page sections (hero, mission, who we are, photo strip, what we do, testimonial links, practices)
+    hero_title: (c) => (c.hero?.title ? `<h1 class="et_pb_module_header">${esc(c.hero.title)}</h1>` : ""),
+    hero_button: (c, prefix) => anchor(0, c.hero?.button_text, c.hero?.button_url, prefix),
+
+    mission_heading: (c) => h3(c.mission?.heading),
+    mission_text: (c) => spanParas(c.mission?.text),
+
+    who_image: (c, prefix) => picture(0, c.who, prefix),
+    who_heading: (c) => h3(c.who?.heading),
+    who_text: (c) => spanParas(c.who?.text),
+    who_button: (c, prefix) => anchor(1, c.who?.button_text, c.who?.button_url, prefix),
+
+    strip: (c, prefix) => (c.strip || []).filter((s) => s.image).map((s) =>
+        `<figure class="deg-gallery-item deg-with-animation deg-fade-in" style="width:200px;">\n` +
+        `<img alt="${esc(s.alt)}" class="deg-img-element" loading="lazy" src="${esc(sitePath(s.image, prefix))}"/>\n` +
+        `<span class="et_overlay et_pb_inline_icon"></span>\n</figure>\n`).join(""),
+
+    wwd_heading: (c) => h3(c.what_we_do?.heading),
+    wwd_left: (c) => {
+        const w = c.what_we_do || {};
+        const fade = (t) => (t ? `<p class="preFade fadeIn">${esc(t)}</p>\n` : "");
+        const points = (w.points || []).filter((x) => x.text);
+        return fade(w.intro) + fade(w.points_intro) +
+            (points.length ? `<ul>\n${points.map((x) => `<li>\n${fade(x.text)}</li>\n`).join("")}</ul>\n` : "") +
+            fade(w.closing);
+    },
+    wwd_right: (c) => {
+        const w = c.what_we_do || {};
+        return lines(w.store_text).split("<br/>").filter(Boolean)
+            .map((t) => `<p class="preFade fadeIn"><span style="color: #000000;">${t}</span></p>\n`).join("") +
+            (w.tagline ? `<p class="preFade fadeIn"><span class="sqsrte-text-color--accent"><strong>${esc(w.tagline)}</strong> </span></p>\n` : "");
+    },
+    wwd_button: (c, prefix) => anchor(2, c.what_we_do?.button_text, c.what_we_do?.button_url, prefix),
+
+    tm_heading: (c) => (c.testimonials_section?.heading ? `<h2 class="et_pb_module_header">${esc(c.testimonials_section.heading)}</h2>` : ""),
+    tm_review: (c, prefix) => {
+        const t = c.testimonials_section || {};
+        const a = plainLink(t.review_url, t.review_text, prefix);
+        return a ? `<p>${a}</p>\n` : "";
+    },
+    tm_button: (c, prefix) => anchor(3, c.testimonials_section?.shop_text, c.testimonials_section?.shop_url, prefix),
+
+    practices_image: (c, prefix) => picture(1, c.practices, prefix),
+    practices_text: (c) => h3(c.practices?.heading) + spanParas(c.practices?.text),
+    practices_button: (c, prefix) => anchor(4, c.practices?.button_text, c.practices?.button_url, prefix),
+
+    awards_button: (c, prefix) => anchor(5, c.awards_button?.text, c.awards_button?.url, prefix),
+
     page_title: (p) => (p.page_title ? `<h1 class="et_pb_module_header">${esc(p.page_title)}</h1>` : ""),
 
     products: (p, prefix) => (p.products || []).filter((x) => x.title || x.text || x.image).map((x, pos) => {
@@ -132,7 +213,7 @@ const renderers = {
 };
 
 const pages = [
-    { file: "index.html", prefix: "./", content: "content/home.json", regions: ["gallery", "awards", "testimonials"] },
+    { file: "index.html", prefix: "./", content: "content/home.json", regions: ["hero_title", "hero_button", "mission_heading", "mission_text", "who_image", "who_heading", "who_text", "who_button", "strip", "wwd_heading", "wwd_left", "wwd_right", "wwd_button", "gallery", "awards", "awards_button", "tm_heading", "tm_review", "tm_button", "testimonials", "practices_image", "practices_text", "practices_button"] },
     { file: "contact/index.html", prefix: "../", content: "content/contact.json", regions: ["store_heading", "store_details", "reach_heading", "reach_text"] },
     { file: "products/index.html", prefix: "../", content: "content/products.json", regions: ["page_title", "products", "faq_heading", "faqs"] },
     { file: "about/index.html", prefix: "../", content: "content/about.json", regions: ["carousel"] },

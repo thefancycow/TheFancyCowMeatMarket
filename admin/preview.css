@@ -48,3 +48,13 @@ body { margin: 0; font-family: Roboto, Arial, sans-serif; color: #000; backgroun
 .faq-item:first-of-type { border-top: 1px solid #353132; }
 .faq-item h4 { margin: 0; font-size: 1.05rem; font-weight: 600; }
 .faq-item p { margin: .4rem 0 0; line-height: 1.5; }
+
+/* Home page preview: sections beyond the awards and testimonials. */
+.home-hero { padding: 2.5rem 1rem; background: #353132; color: #fff; text-align: center; }
+.home-hero h1 { margin: 0 0 1rem; font: 2.6rem/1.2 Georgia, serif; }
+.home-hero .product-button { border-color: #fff; color: #fff; }
+.home-block { padding: 1rem; }
+.home-block h3 { margin: 0 0 .5rem; font: 1.8rem/1.2 Georgia, serif; color: #353132; }
+.home-block p, .home-block li { line-height: 1.5; }
+.home-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; padding: 1rem; }
+.home-strip img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }

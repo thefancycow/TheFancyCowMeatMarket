@@ -50,33 +50,83 @@
     },
   });
 
+  // Home page: every section in page order. An approximation of the real page (same wording, simplified styling).
   var HomePreview = createClass({
     render: function () {
-      var entry = this.props.entry;
-      var getAsset = this.props.getAsset;
-      var data = toPlain(entry.get("data")) || {};
-      var photos = data.gallery || [];
+      var data = toPlain(this.props.entry.get("data")) || {};
+      var photoUrl = makePhotoUrl(this.props.getAsset);
+      var hero = data.hero || {};
+      var mission = data.mission || {};
+      var who = data.who || {};
+      var wwd = data.what_we_do || {};
+      var ts = data.testimonials_section || {};
+      var practices = data.practices || {};
+      var awardsButton = data.awards_button || {};
       var awards = data.awards || [];
+      var testimonials = data.testimonials || [];
+      var strip = (data.strip || []).filter(function (s) { return s.image; });
 
-      var photoUrl = makePhotoUrl(getAsset);
-      return h("div", null,
-        h("p", { className: "preview-note" }, "Preview: the live carousel shows these photos one at a time, in this order."),
+      var paras = function (text) {
+        return splitLines(text).map(function (t, i) { return h("p", { key: i }, t); });
+      };
+      var button = function (text, url) {
+        return text && url ? h("span", { className: "product-button" }, text) : null;
+      };
+      var block = function (title, children) {
+        return h("div", { className: "home-block" }, title ? h("h3", null, title) : null, children);
+      };
+
+      return h("div", { className: "home-preview" },
+        h("p", { className: "preview-note" }, "Preview: sections appear in page order. Anything left empty is not shown."),
+        h("div", { className: "home-hero" },
+          hero.title ? h("h1", null, hero.title) : null,
+          button(hero.button_text, hero.button_url)),
+        block(mission.heading, paras(mission.text)),
+        h("div", { className: "product-row" },
+          h("div", { className: "product-photo" }, who.image ? h("img", { src: photoUrl(who.image), alt: who.alt || "" }) : null),
+          h("div", null,
+            who.heading ? h("h3", null, who.heading) : null,
+            paras(who.text),
+            button(who.button_text, who.button_url))),
+        strip.length
+          ? h("div", { className: "home-strip" }, strip.map(function (s, i) { return h("img", { key: i, src: photoUrl(s.image), alt: s.alt || "" }); }))
+          : null,
+        block(wwd.heading,
+          h("div", { className: "contact-columns" },
+            h("div", null,
+              wwd.intro ? h("p", null, wwd.intro) : null,
+              wwd.points_intro ? h("p", null, wwd.points_intro) : null,
+              (wwd.points || []).length
+                ? h("ul", null, (wwd.points || []).map(function (p, i) { return h("li", { key: i }, p.text || ""); }))
+                : null,
+              wwd.closing ? h("p", null, wwd.closing) : null),
+            h("div", null,
+              paras(wwd.store_text),
+              wwd.tagline ? h("p", null, h("strong", { style: { color: "#e40187" } }, wwd.tagline)) : null,
+              button(wwd.button_text, wwd.button_url)))),
         h("div", { className: "awards-preview" },
-          photoGrid(photos, photoUrl, false),
+          photoGrid(data.gallery || [], photoUrl, false),
           h("div", null,
             h("h3", null, data.awards_heading || ""),
             awards.length
               ? h("ul", null, awards.map(function (a, i) { return h("li", { key: i }, a.text || ""); }))
-              : h("p", { className: "empty" }, "No awards yet."))),
+              : h("p", { className: "empty" }, "No awards yet."),
+            button(awardsButton.text, awardsButton.url))),
         h("div", { className: "testimonials-preview" },
-          h("h4", null, "Testimonials"),
-          (data.testimonials || []).length
-            ? (data.testimonials || []).map(function (t, i) {
-                return h("blockquote", { key: i },
-                  h("strong", null, t.name || ""),
-                  String(t.text || "").split(/\r?\n/).filter(Boolean).map(function (para, j) { return h("p", { key: j }, para); }));
+          ts.heading ? h("h4", null, ts.heading) : null,
+          testimonials.length
+            ? testimonials.map(function (t, i) {
+                return h("blockquote", { key: i }, h("strong", null, t.name || ""), paras(t.text));
               })
-            : h("p", { className: "empty" }, "No testimonials yet.")));
+            : h("p", { className: "empty" }, "No testimonials yet."),
+          ts.review_text && ts.review_url ? h("p", null, h("a", { href: ts.review_url }, ts.review_text)) : null,
+          button(ts.shop_text, ts.shop_url)),
+        h("div", { className: "product-row" },
+          h("div", { className: "product-photo" }, practices.image ? h("img", { src: photoUrl(practices.image), alt: practices.alt || "" }) : null),
+          h("div", null,
+            practices.heading ? h("h3", null, practices.heading) : null,
+            paras(practices.text),
+            button(practices.button_text, practices.button_url))));
     },
   });
 

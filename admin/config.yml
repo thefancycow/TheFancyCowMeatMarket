@@ -15,9 +15,73 @@ collections:
         label: Home page
         file: content/home.json
         fields:
-          - label: Photo carousel
+          - label: "Top banner"
+            name: hero
+            widget: object
+            collapsed: true
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Big title", name: title, widget: string, required: false }
+              - { label: "Button words", name: button_text, widget: string, required: false, hint: "Leave the words or the link empty to hide the button." }
+              - { label: "Button link", name: button_url, widget: string, required: false, hint: "A web address, or /about/ or /products/ for pages on this site." }
+          - label: "Our Mission"
+            name: mission
+            widget: object
+            collapsed: true
+            summary: "{{fields.heading}}"
+            fields:
+              - { label: Title, name: heading, widget: string, required: false }
+              - { label: Text, name: text, widget: text, required: false, hint: "Press Enter to start a new paragraph." }
+          - label: "Who We Are"
+            name: who
+            widget: object
+            collapsed: true
+            summary: "{{fields.heading}}"
+            fields:
+              - { label: Title, name: heading, widget: string, required: false }
+              - { label: Text, name: text, widget: text, required: false, hint: "Press Enter to start a new paragraph." }
+              - { label: Photo, name: image, widget: image, required: false }
+              - { label: "Describe the photo", name: alt, widget: text, required: false, hint: "A sentence about what the photo shows, for visitors who cannot see it." }
+              - { label: Resized versions, name: srcset, widget: hidden, required: false }
+              - { label: "Button words", name: button_text, widget: string, required: false, hint: "Leave the words or the link empty to hide the button." }
+              - { label: "Button link", name: button_url, widget: string, required: false, hint: "A web address, or /about/ or /products/ for pages on this site." }
+          - label: "Row of four photos"
+            name: strip
+            widget: list
+            collapsed: true
+            required: false
+            label_singular: photo
+            summary: "{{fields.alt}}"
+            hint: "The small photos shown in a row under Who We Are."
+            fields:
+              - { label: Photo, name: image, widget: image }
+              - { label: "Describe the photo", name: alt, widget: text, required: false }
+          - label: "What We Do"
+            name: what_we_do
+            widget: object
+            collapsed: true
+            summary: "{{fields.heading}}"
+            fields:
+              - { label: Title, name: heading, widget: string, required: false }
+              - { label: "Opening paragraph", name: intro, widget: text, required: false }
+              - { label: "Line above the list", name: points_intro, widget: string, required: false }
+              - label: "List of points"
+                name: points
+                widget: list
+                required: false
+                label_singular: point
+                summary: "{{fields.text}}"
+                fields:
+                  - { label: Point, name: text, widget: text }
+              - { label: "Paragraph after the list", name: closing, widget: text, required: false }
+              - { label: "Store paragraphs", name: store_text, widget: text, required: false, hint: "The column about the store. Press Enter to start a new paragraph." }
+              - { label: "Highlighted closing line", name: tagline, widget: string, required: false, hint: "Shown in bold, in pink." }
+              - { label: "Button words", name: button_text, widget: string, required: false, hint: "Leave the words or the link empty to hide the button." }
+              - { label: "Button link", name: button_url, widget: string, required: false, hint: "A web address, or /about/ or /products/ for pages on this site." }
+          - label: "Photo carousel (Awards & Prizes)"
             name: gallery
             widget: list
+            collapsed: true
             label_singular: photo
             summary: "{{fields.alt}}"
             hint: "Add, remove or drag photos to reorder. The carousel shows them in this order."
@@ -29,21 +93,55 @@ collections:
           - label: Awards
             name: awards
             widget: list
+            collapsed: true
             label_singular: award
             summary: "{{fields.text}}"
             hint: "One line per award. Add new awards at the end or drag them into place."
             fields:
               - { label: Award, name: text, widget: string }
+          - label: "Awards button"
+            name: awards_button
+            widget: object
+            collapsed: true
+            summary: "{{fields.text}}"
+            fields:
+              - { label: "Button words", name: text, widget: string, required: false, hint: "Leave the words or the link empty to hide the button." }
+              - { label: "Button link", name: url, widget: string, required: false, hint: "A web address, or /about/ or /products/ for pages on this site." }
+          - label: "Testimonials section"
+            name: testimonials_section
+            widget: object
+            collapsed: true
+            summary: "{{fields.heading}}"
+            fields:
+              - { label: Title, name: heading, widget: string, required: false }
+              - { label: "Review link words", name: review_text, widget: string, required: false }
+              - { label: "Review link", name: review_url, widget: string, required: false }
+              - { label: "Shop button words", name: shop_text, widget: string, required: false }
+              - { label: "Shop button link", name: shop_url, widget: string, required: false, hint: "The online ordering page." }
           - label: Testimonials
             name: testimonials
             widget: list
+            collapsed: true
             required: false
             label_singular: testimonial
             summary: "{{fields.name}}"
-            hint: "Customer reviews shown in the Home page carousel. Add, edit, drag to reorder, or delete."
+            hint: "Customer reviews shown in the carousel. Add, edit, drag to reorder, or delete."
             fields:
               - { label: "Customer name", name: name, widget: string, hint: "For example Brittany S." }
               - { label: "What they said", name: text, widget: text, hint: "Press Enter to start a new paragraph." }
+          - label: "Our Practices"
+            name: practices
+            widget: object
+            collapsed: true
+            summary: "{{fields.heading}}"
+            fields:
+              - { label: Title, name: heading, widget: string, required: false }
+              - { label: Text, name: text, widget: text, required: false, hint: "Press Enter to start a new paragraph." }
+              - { label: Photo, name: image, widget: image, required: false }
+              - { label: "Describe the photo", name: alt, widget: text, required: false, hint: "A sentence about what the photo shows, for visitors who cannot see it." }
+              - { label: Resized versions, name: srcset, widget: hidden, required: false }
+              - { label: "Button words", name: button_text, widget: string, required: false, hint: "Leave the words or the link empty to hide the button." }
+              - { label: "Button link", name: button_url, widget: string, required: false, hint: "A web address, or /about/ or /products/ for pages on this site." }
       - name: about
         label: About Us page
         file: content/about.json
