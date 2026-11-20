@@ -470,3 +470,9 @@ body #page-container .et_pb_section .preset--group--divi-button--divi-button--h1
     aspect-ratio: 5 / 4;
     object-fit: cover;
 }
+
+/* Products page: every product photo gets the same 4:3 frame, including ones added in the editor. */
+body.page-id-218 .et_pb_section_1 .et_pb_image .et_pb_image_wrap img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}

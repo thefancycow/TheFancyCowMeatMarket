@@ -32,3 +32,19 @@ body { margin: 0; font-family: Roboto, Arial, sans-serif; color: #000; backgroun
 .testimonials-preview h4 { margin: 0 0 .5rem; font-size: 1.1rem; color: #353132; }
 .testimonials-preview blockquote { margin: 0 0 .75rem; padding: .75rem 1rem; background: #353132; color: #fff; border-radius: 4px; }
 .testimonials-preview blockquote p { margin: .4rem 0 0; font-size: .9rem; line-height: 1.45; }
+
+/* Products page preview. */
+.products-preview { padding-bottom: 1rem; }
+.product-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; align-items: center; padding: 1rem; }
+.product-row.flip .product-photo { order: 2; }
+.product-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+@media (max-width: 600px) { .product-row { grid-template-columns: 1fr; } .product-row.flip .product-photo { order: 0; } }
+.product-row h3 { margin: 0 0 .5rem; font: 1.6rem/1.2 Georgia, serif; color: #353132; }
+.product-row p { margin: 0 0 .75rem; line-height: 1.5; }
+.product-button { display: inline-block; padding: .4rem 1.2rem; border: 3px solid #333; color: #353132; font-weight: 600; }
+.faq-preview { padding: 1rem; }
+.faq-preview h2 { margin: 0 0 .75rem; font: 2rem/1.2 Georgia, serif; color: #353132; }
+.faq-item { padding: .75rem 0; border-bottom: 1px solid #353132; }
+.faq-item:first-of-type { border-top: 1px solid #353132; }
+.faq-item h4 { margin: 0; font-size: 1.05rem; font-weight: 600; }
+.faq-item p { margin: .4rem 0 0; line-height: 1.5; }

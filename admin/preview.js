@@ -124,7 +124,39 @@
     },
   });
 
+  // Products page: product blocks alternate photo side, then the FAQs.
+  var ProductsPreview = createClass({
+    render: function () {
+      var data = toPlain(this.props.entry.get("data")) || {};
+      var photoUrl = makePhotoUrl(this.props.getAsset);
+      var paragraphs = function (text) {
+        return splitLines(text).map(function (t, i) { return h("p", { key: i }, t); });
+      };
+      var products = (data.products || []).filter(function (p) { return p.title || p.text || p.image; });
+      var faqs = (data.faqs || []).filter(function (f) { return f.question || f.answer; });
+      return h("div", { className: "products-preview" },
+        h("p", { className: "preview-note" }, "Preview: the photo switches sides down the page. Sections without a button link show no button."),
+        data.page_title ? h("h1", { style: { margin: "1rem", font: "2.4rem/1.2 Georgia, serif", color: "#353132" } }, data.page_title) : null,
+        products.map(function (p, i) {
+          return h("div", { key: i, className: "product-row" + (i % 2 ? " flip" : "") },
+            h("div", { className: "product-photo" }, p.image ? h("img", { src: photoUrl(p.image), alt: p.alt || "" }) : null),
+            h("div", null,
+              p.title ? h("h3", null, p.title) : null,
+              paragraphs(p.text),
+              p.button_text && p.button_url ? h("span", { className: "product-button" }, p.button_text) : null));
+        }),
+        h("div", { className: "faq-preview" },
+          data.faq_heading ? h("h2", null, data.faq_heading) : null,
+          faqs.length
+            ? faqs.map(function (f, i) {
+                return h("div", { key: i, className: "faq-item" }, h("h4", null, f.question || ""), paragraphs(f.answer));
+              })
+            : h("p", { className: "empty" }, "No questions yet.")));
+    },
+  });
+
   CMS.registerPreviewTemplate("home", HomePreview);
+  CMS.registerPreviewTemplate("products", ProductsPreview);
   CMS.registerPreviewTemplate("about", AboutPreview);
   CMS.registerPreviewTemplate("contact", ContactPreview);
 })();

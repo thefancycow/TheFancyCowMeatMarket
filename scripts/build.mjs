@@ -87,6 +87,43 @@ const renderers = {
             `</div></div>`;
     }).join(""),
 
+    page_title: (p) => (p.page_title ? `<h1 class="et_pb_module_header">${esc(p.page_title)}</h1>` : ""),
+
+    products: (p, prefix) => (p.products || []).filter((x) => x.title || x.text || x.image).map((x, pos) => {
+        // Divi styled the first five blocks by position (left, right, left, right, left). Later blocks borrow the
+        // classes of block 1-4, which keeps the left/right alternation going.
+        const k = pos < 5 ? pos : 1 + ((pos - 1) % 4);
+        const src = x.image ? esc(sitePath(x.image, prefix)) : "";
+        const srcset = x.image && resizedVersions(x) ? ` srcset="${esc(sitePathSrcset(x.srcset, prefix))}" sizes="(max-width: 980px) 100vw, 45vw"` : "";
+        const image = src
+            ? `<div class="et_pb_image_${k} et_pb_image et_pb_module et_flex_module"><span class="et_pb_image_wrap"><img alt="${esc(x.alt)}" decoding="async" loading="lazy" src="${src}"${srcset}/></span></div>`
+            : "";
+        const paragraphs = lines(x.text).split("<br/>").filter(Boolean).map((t) => `<p><span>${t}</span></p>`).join("\n");
+        const textClasses = "et_pb_bg_layout_light et_pb_module et_flex_module preset--group--divi-text--divi-font-body--h19rs5u--default preset--group--divi-text--divi-font-body--h1yjkjr--default";
+        const href = safeUrl(x.button_url);
+        const button = href && x.button_text
+            ? `<div class="et_pb_module et_pb_button_module_wrapper et_pb_button_${k}_wrapper preset--group--divi-button--divi-button--hi917qs--default_wrapper preset--module--divi-button--default_wrapper">` +
+              `<a class="et_pb_button_${k} et_pb_button et_pb_bg_layout_dark et_pb_module et_flex_module preset--group--divi-button--divi-button--hi917qs--default preset--module--divi-button--default" href="${href}" rel="noopener" target="_blank">${esc(x.button_text)}</a></div>`
+            : "";
+        return `<div class="et_pb_row_${k + 1} et_pb_row et_flex_row">\n` +
+            `<div class="et_pb_column_${2 * k + 1} et_pb_column et_flex_column et_pb_css_mix_blend_mode_passthrough et_flex_column_12_24 et_flex_column_12_24_tablet et_flex_column_24_24_phone">\n${image}\n</div>\n` +
+            `<div class="et_pb_column_${2 * k + 2} et_pb_column et-last-child et_flex_column et_pb_css_mix_blend_mode_passthrough et_flex_column_12_24 et_flex_column_12_24_tablet et_flex_column_24_24_phone">\n` +
+            `<div class="et_pb_group_${k} et_pb_group et_pb_module et_flex_group et_pb_css_mix_blend_mode_passthrough">\n` +
+            `<div class="et_pb_text_${2 * k} et_pb_text ${textClasses}"><div class="et_pb_text_inner">${x.title ? `<h3><span>${esc(x.title)}</span></h3>` : ""}\n</div></div>\n` +
+            `<div class="et_pb_text_${2 * k + 1} et_pb_text ${textClasses}"><div class="et_pb_text_inner">${paragraphs}\n</div></div>\n</div>\n${button}\n</div>\n</div>\n`;
+    }).join(""),
+
+    faq_heading: (p) => (p.faq_heading ? `<h2>${esc(p.faq_heading)}</h2>` : ""),
+
+    faqs: (p) => (p.faqs || []).filter((f) => f.question || f.answer).map((f, i) => {
+        // The first question starts open. Divi styled item 0 (top border) and items 1-3 separately; later items reuse item 1.
+        const k = i === 0 ? 0 : 1;
+        const state = i === 0 ? "et_pb_toggle_open" : "et_pb_toggle_close";
+        const answer = lines(f.answer).split("<br/>").filter(Boolean).map((t) => `<p><span>${t}</span></p>`).join("\n");
+        return `<div class="et_pb_accordion_item_${k} et_pb_accordion_item et_pb_toggle et_pb_module ${state} et_flex_module preset--group--divi-accordion-item--divi-font-body--h19rs5u--default">` +
+            `<h3 class="et_pb_toggle_title">${esc(f.question)}</h3><div class="et_pb_toggle_content et_flex_module">${answer}\n</div></div>\n`;
+    }).join(""),
+
     awards: (home) =>
         `<h3 class="preFade fadeIn">${esc(home.awards_heading)}</h3>\n<ul>\n` +
         home.awards.map((a) =>
@@ -97,6 +134,7 @@ const renderers = {
 const pages = [
     { file: "index.html", prefix: "./", content: "content/home.json", regions: ["gallery", "awards", "testimonials"] },
     { file: "contact/index.html", prefix: "../", content: "content/contact.json", regions: ["store_heading", "store_details", "reach_heading", "reach_text"] },
+    { file: "products/index.html", prefix: "../", content: "content/products.json", regions: ["page_title", "products", "faq_heading", "faqs"] },
     { file: "about/index.html", prefix: "../", content: "content/about.json", regions: ["carousel"] },
 ];
 

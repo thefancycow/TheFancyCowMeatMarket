@@ -1,0 +1,69 @@
+{
+  "page_title": "Our Products",
+  "products": [
+    {
+      "title": "High-Quality Beef",
+      "text": "With our beef, you can stock your freezer with a quarter, half, or whole bulk order or by the pound. We offer a variety of roasts, brisket, steaks, stew meat, minute steaks, fajita meat, patties, ground beef, and a variety of organs, bones, and beef fat. Our selection also includes premium cuts such as filet mignon, beef brats, and tomahawk steaks. Additionally, explore our beef tallow products, featuring both our cooking beef tallow for culinary uses and our beef tallow skincare line for natural skin nourishment.",
+      "image": "/assets/uploads/unsplash-image-cEJGctX_DgI-3b0bbb413f.jpg",
+      "alt": "Assorted cuts of marbled beef steak displayed on a wooden cutting board, accompanied by a small scoop of salt, herbs, and butcher tools, highlighting premium quality meat for gourmet cooking.",
+      "srcset": "/assets/uploads/unsplash-image-cEJGctX_DgI-3b0bbb413f.jpg 2222w, /assets/uploads/unsplash-image-cEJGctX_DgI-1280x960-3893eb2843.jpg 1280w, /assets/uploads/unsplash-image-cEJGctX_DgI-980x735-026f479656.jpg 980w, /assets/uploads/unsplash-image-cEJGctX_DgI-480x360-c84530f52a.jpg 480w",
+      "button_text": "Shop Online",
+      "button_url": "https://app.barn2door.com/thefancycowmeatmarket/all?sellerSubCategories=71266,71263,71265,71268,71264,71267,71262&defaultCategories=16"
+    },
+    {
+      "title": "High-Quality Lamb",
+      "text": "Dorper Lambs locally raised offering products such as lamb chops, sirloin chops, loin chops, whole shank, shoulder chops, rosemary garlic sausage, loin roast, whole neck, ground lamb, regular lamb breakfast sausage and more.",
+      "image": "/assets/uploads/lamb_chops_raw-89d903daec.jpg",
+      "alt": "Raw lamb chops arranged on a rustic wooden cutting board, showcasing their marbled texture and vibrant red color, ideal for grilling or roasting.",
+      "srcset": "/assets/uploads/lamb_chops_raw-89d903daec.jpg 2222w, /assets/uploads/lamb_chops_raw-1280x960-91a1fc80f3.jpg 1280w, /assets/uploads/lamb_chops_raw-980x735-e67d97dcad.jpg 980w, /assets/uploads/lamb_chops_raw-480x360-326a64f1d2.jpg 480w",
+      "button_text": "Shop Online",
+      "button_url": "https://app.barn2door.com/thefancycowmeatmarket/all"
+    },
+    {
+      "title": "Locally-Raised Goat",
+      "text": "Boer Goats locally raised offering a wide variety of goat stew meat, ground goat, goat leg, loin chops, goat neck, rack chops, chorizo sausage, shoulder chops and whole shanks. All processed at a USDA facility.",
+      "image": "/assets/uploads/goat_shoulder-47b077f55b.webp",
+      "alt": "Raw lamb leg displayed on a brown plate, surrounded by fresh rosemary, thyme, and garlic cloves, with two forks and a small bowl of black pepper on a textured dark background.",
+      "srcset": "/assets/uploads/goat_shoulder-47b077f55b.webp 2217w, /assets/uploads/goat_shoulder-1280x960-a3977e965a.webp 1280w, /assets/uploads/goat_shoulder-980x735-5ab9c8c35d.webp 980w, /assets/uploads/goat_shoulder-480x360-f611ae112e.webp 480w",
+      "button_text": "Shop Online",
+      "button_url": "https://app.barn2door.com/thefancycowmeatmarket/all"
+    },
+    {
+      "title": "High-Quality Pork",
+      "text": "With our Pork, you can stock your freezer with a half or whole bulk order or by the pound. We offer a variety of roast, Boston butt, ribs, pork chops, ham steaks, ham cutlets, ground pork, a variety of sausages, breakfast links, breakfast patties, brats, and a variety of organs and pork fat.",
+      "image": "/assets/uploads/pork_cuts_mixed_rightside-98d504ff3f.jpg",
+      "alt": "Assorted cuts of fresh meat displayed on wooden cutting boards, including pork chops, beef steaks, and pork loin, set against a dark background, ideal for culinary presentations or butchery showcases.",
+      "srcset": "/assets/uploads/pork_cuts_mixed_rightside-98d504ff3f.jpg 2461w, /assets/uploads/pork_cuts_mixed_rightside-1280x960-1eadad5abe.jpg 1280w, /assets/uploads/pork_cuts_mixed_rightside-980x735-c953758522.jpg 980w, /assets/uploads/pork_cuts_mixed_rightside-480x360-42fc610c63.jpg 480w",
+      "button_text": "Shop Online",
+      "button_url": "https://app.barn2door.com/thefancycowmeatmarket/all?sellerSubCategories=151270,151278,151272,151274,151269,151275,151277,151276,151271,151273&defaultCategories=17"
+    },
+    {
+      "title": "High-Quality Chicken",
+      "text": "Cornish Hens locally raised offering half chickens, whole chickens and chicken breasts, chicken legs, chick thighs, and more.",
+      "image": "/assets/uploads/unsplash-image-9zLa37VNL38-1-18dfa80af9.webp",
+      "alt": "Raw whole chicken on a wooden cutting board with fresh herbs and a sliced lemon, ideal for cooking and meal preparation.",
+      "srcset": "/assets/uploads/unsplash-image-9zLa37VNL38-1-18dfa80af9.webp 2222w, /assets/uploads/unsplash-image-9zLa37VNL38-1-1280x960-01d6e397e5.webp 1280w, /assets/uploads/unsplash-image-9zLa37VNL38-1-980x735-efc0b26292.webp 980w, /assets/uploads/unsplash-image-9zLa37VNL38-1-480x360-21aa46cddb.webp 480w",
+      "button_text": "Shop Online",
+      "button_url": "https://app.barn2door.com/thefancycowmeatmarket/all"
+    }
+  ],
+  "faq_heading": "FAQs",
+  "faqs": [
+    {
+      "question": "Do you raise your beef and pork?",
+      "answer": "Yes, all of our steers and hogs are raised right here on our farm, Roberson’s Family Farm, in Somerville, TN."
+    },
+    {
+      "question": "Do you raise your lamb, goat and chickens?",
+      "answer": "The lambs, goats and chickens are not raised on our farm, however are raised locally with the same values and practices we use on our farm."
+    },
+    {
+      "question": "Do you sell meat by the pound?",
+      "answer": "Yes, we offer beef, pork, host lamb and chicken by the lb. All are offered frozen and certain cuts of beef and pork fresh."
+    },
+    {
+      "question": "Are your cows grass fed and grain finished?",
+      "answer": "Yes, ours are on grass and grain in the summer and winter is hay and grain. At about 1000 lbs, in the last 2 months they get hay and grain pinned up. There are no hormones, no steroids, no dyes added. All are processed at a USDA facility."
+    }
+  ]
+}
