@@ -1,0 +1,70 @@
+{
+  "carousel": [
+    {
+      "image": "/assets/uploads/SamanthaRoberson-IMG_6505-scaled-3d275d4fdf.webp",
+      "alt": "A woman and two children walk hand in hand through a grassy field, dressed in casual western attire, with cows grazing in the background. The scene captures a family enjoying outdoor time in a rural setting.",
+      "srcset": "/assets/uploads/SamanthaRoberson-IMG_6505-scaled-3d275d4fdf.webp 1920w, /assets/uploads/SamanthaRoberson-IMG_6505-1280x1707-8201b958a8.webp 1280w, /assets/uploads/SamanthaRoberson-IMG_6505-980x1307-786e42f869.webp 980w, /assets/uploads/SamanthaRoberson-IMG_6505-480x640-2578fc58ed.webp 480w",
+      "focus": "72% 33%"
+    },
+    {
+      "image": "/assets/uploads/TheFancyCow-IMG_8669-1ccee5142a.webp",
+      "alt": "A scenic landscape featuring a lush green pasture populated by grazing cows, with a serene pond and trees in the background under a cloudy sky. The image captures the essence of rural life and agriculture.",
+      "srcset": "/assets/uploads/TheFancyCow-IMG_8669-1ccee5142a.webp 1800w, /assets/uploads/TheFancyCow-IMG_8669-1280x674-524b846de3.webp 1280w, /assets/uploads/TheFancyCow-IMG_8669-980x516-7a42918e39.webp 980w, /assets/uploads/TheFancyCow-IMG_8669-480x253-d1a5832dee.webp 480w",
+      "focus": "50% 50%"
+    },
+    {
+      "image": "/assets/uploads/TheFancyCow-IMG_6511-b38f4343be.webp",
+      "alt": "Family enjoying a sunset in a grassy field, wearing cowboy hats and western attire, holding hands and smiling, with a picturesque landscape in the background.",
+      "srcset": "/assets/uploads/TheFancyCow-IMG_6511-b38f4343be.webp 2500w, /assets/uploads/TheFancyCow-IMG_6511-1280x1113-7ce40d7a97.webp 1280w, /assets/uploads/TheFancyCow-IMG_6511-980x852-ad9c6d4d20.webp 980w, /assets/uploads/TheFancyCow-IMG_6511-480x417-bb1f03b76c.webp 480w",
+      "focus": "100% 54%"
+    },
+    {
+      "image": "/assets/uploads/TheFancyCow-Attachment-c150ff6f66.webp",
+      "alt": "Couple dressed in stylish Western attire, featuring a man in a black blazer and cowboy hat, and a woman in a sparkling black dress with fringe and embellished boots, posing in a cozy indoor setting with decorative plants and a fireplace in the background.",
+      "srcset": "/assets/uploads/TheFancyCow-Attachment-c150ff6f66.webp 861w, /assets/uploads/TheFancyCow-Attachment-480x965-0bb2522163.webp 480w",
+      "focus": "54% 30%"
+    },
+    {
+      "image": "/assets/uploads/TheFancyCow-IMG_7132-9dd251d6c9.jpeg",
+      "alt": "Woman feeding a black cow in a grassy field, demonstrating farm animal care and interaction in an agricultural setting.",
+      "srcset": "/assets/uploads/TheFancyCow-IMG_7132-9dd251d6c9.jpeg 685w, /assets/uploads/TheFancyCow-IMG_7132-480x320-82c09fd1d0.jpeg 480w",
+      "focus": "0% 20%"
+    },
+    {
+      "image": "/assets/uploads/TheFancyCow-IMG_6492-scaled-8ba4be46f2.webp",
+      "alt": "Couple in western attire standing in a grassy field at sunset, showcasing cowboy hats, denim jeans, and stylish accessories, ideal for promoting country lifestyle or fashion themes.",
+      "srcset": "/assets/uploads/TheFancyCow-IMG_6492-scaled-8ba4be46f2.webp 1920w, /assets/uploads/TheFancyCow-IMG_6492-1280x1707-78bd6add84.webp 1280w, /assets/uploads/TheFancyCow-IMG_6492-980x1307-21ebd9c9c3.webp 980w, /assets/uploads/TheFancyCow-IMG_6492-480x640-775f4ac94b.webp 480w",
+      "focus": "52% 9%"
+    },
+    {
+      "image": "/assets/uploads/TheFancyCow-IMG_6849-2cb9b4d5cf.jpeg",
+      "alt": "Herd of black cows grazing in a lush green field under a cloudy sky, surrounded by trees and a fence.",
+      "srcset": "/assets/uploads/TheFancyCow-IMG_6849-2cb9b4d5cf.jpeg 2500w, /assets/uploads/TheFancyCow-IMG_6849-1280x960-29fc948b87.jpeg 1280w, /assets/uploads/TheFancyCow-IMG_6849-980x735-79caf36bc4.jpeg 980w, /assets/uploads/TheFancyCow-IMG_6849-480x360-e3089fabd3.jpeg 480w",
+      "focus": "50% 50%"
+    },
+    {
+      "image": "/assets/uploads/TheFancyCow-2025-05-1902.00.55-IMG_3957-cb8a0e5848.webp",
+      "alt": "Man feeding a black cow on a farm, with a tractor's loader bucket in the foreground and a lush green background.",
+      "srcset": "/assets/uploads/TheFancyCow-2025-05-1902.00.55-IMG_3957-cb8a0e5848.webp 2500w, /assets/uploads/TheFancyCow-2025-05-1902.00.55-IMG_3957-1280x960-6ecd2228fa.webp 1280w, /assets/uploads/TheFancyCow-2025-05-1902.00.55-IMG_3957-980x735-dad97bd911.webp 980w, /assets/uploads/TheFancyCow-2025-05-1902.00.55-IMG_3957-480x360-722f7e67ce.webp 480w",
+      "focus": "100% 51%"
+    },
+    {
+      "image": "/assets/uploads/TheFancyCow-IMG_4976-scaled-dcc7662fe2.webp",
+      "alt": "Cows grazing in a shaded area among trees, with visible ear tags for identification. The scene showcases a lush green pasture, highlighting the rural farming environment.",
+      "srcset": "/assets/uploads/TheFancyCow-IMG_4976-scaled-dcc7662fe2.webp 1920w, /assets/uploads/TheFancyCow-IMG_4976-1280x1707-de8f13c907.webp 1280w, /assets/uploads/TheFancyCow-IMG_4976-980x1307-7ea93b3c1d.webp 980w, /assets/uploads/TheFancyCow-IMG_4976-480x640-f73ad758e3.webp 480w",
+      "focus": "50% 32%"
+    },
+    {
+      "image": "/assets/uploads/SamanthaRoberson-IMG_9059-1b3a74bc12.webp",
+      "alt": "Community members gather for a ribbon-cutting ceremony in front of a new business, featuring a cheerful inflatable cow mascot, with pink and black balloons decorating the scene.",
+      "srcset": "/assets/uploads/SamanthaRoberson-IMG_9059-1b3a74bc12.webp 1242w, /assets/uploads/SamanthaRoberson-IMG_9059-980x697-dce2a6c4e8.webp 980w, /assets/uploads/SamanthaRoberson-IMG_9059-480x341-220376f8e8.webp 480w",
+      "focus": "50% 50%"
+    },
+    {
+      "image": "/assets/uploads/SamanthaRoberson-IMG_8142-b5c0031e64.webp",
+      "alt": "Colorful truck advertisement for The Fancy Cow, featuring a cow wearing a crown, promoting local Tennessee farm fresh beef and pork, with a QR code for ordering.",
+      "srcset": "/assets/uploads/SamanthaRoberson-IMG_8142-b5c0031e64.webp 2500w, /assets/uploads/SamanthaRoberson-IMG_8142-1280x960-095cc6610a.webp 1280w, /assets/uploads/SamanthaRoberson-IMG_8142-980x735-abfaea6f97.webp 980w, /assets/uploads/SamanthaRoberson-IMG_8142-480x360-cc83bee3bb.webp 480w",
+      "focus": "50% 50%"
+    }
+  ]
+}

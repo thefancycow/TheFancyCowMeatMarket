@@ -34,3 +34,70 @@ collections:
             hint: "One line per award. Add new awards at the end or drag them into place."
             fields:
               - { label: Award, name: text, widget: string }
+          - label: Testimonials
+            name: testimonials
+            widget: list
+            required: false
+            label_singular: testimonial
+            summary: "{{fields.name}}"
+            hint: "Customer reviews shown in the Home page carousel. Add, edit, drag to reorder, or delete."
+            fields:
+              - { label: "Customer name", name: name, widget: string, hint: "For example Brittany S." }
+              - { label: "What they said", name: text, widget: text, hint: "Press Enter to start a new paragraph." }
+      - name: about
+        label: About Us page
+        file: content/about.json
+        fields:
+          - label: Photo carousel
+            name: carousel
+            widget: list
+            label_singular: photo
+            summary: "{{fields.alt}}"
+            hint: "Add, remove or drag photos to reorder. The carousel shows them in this order."
+            fields:
+              - { label: Photo, name: image, widget: image }
+              - { label: "Describe the photo", name: alt, widget: text, hint: "A sentence about what the photo shows, for visitors who cannot see it." }
+              - { label: Resized versions, name: srcset, widget: hidden, required: false }
+              - label: "Where to center the crop"
+                name: focus
+                widget: select
+                default: "50% 50%"
+                required: false
+                hint: "Photos are shown in a wide frame. Pick the part of the photo that must stay visible."
+                options:
+                  - { label: Middle, value: "50% 50%" }
+                  - { label: Top, value: "50% 0%" }
+                  - { label: Upper middle, value: "50% 25%" }
+                  - { label: Bottom, value: "50% 100%" }
+                  - { label: Left, value: "0% 50%" }
+                  - { label: Right, value: "100% 50%" }
+      - name: contact
+        label: Contact page
+        file: content/contact.json
+        fields:
+          - { label: "Store section title", name: store_heading, widget: string, required: false }
+          - { label: "Address", name: address, widget: text, required: false, hint: "One line per row, for example street on the first line, then city, state and zip." }
+          - { label: "Phone number (as shown)", name: phone_display, widget: string, required: false, hint: "For example 901-813-BEEF (2333)" }
+          - { label: "Phone number (digits only, for tapping to call)", name: phone_number, widget: string, required: false, hint: "For example 9018132333" }
+          - { label: "Hours title", name: hours_heading, widget: string, required: false }
+          - { label: "Store hours", name: hours, widget: text, required: false, hint: "One line per row, for example: Tue - Fri | 9 am - 6 pm. Leave empty to hide the hours." }
+          - { label: "Online store link", name: store_url, widget: string, required: false, hint: "The web address of the online ordering page. Used by the links below and in Reach Out." }
+          - { label: "Order section title", name: order_heading, widget: string, required: false }
+          - { label: "Order text", name: order_text, widget: text, required: false, hint: "Leave empty, with the other order fields, to hide this section." }
+          - { label: "Order link words", name: order_link_text, widget: string, required: false, hint: "The words that become a link to the online store." }
+          - { label: "Text after the link", name: order_text_after, widget: string, required: false }
+          - label: Events
+            name: events
+            widget: list
+            required: false
+            label_singular: event
+            summary: "{{fields.title}}"
+            hint: "Events and special locations. Delete an event to remove it. With no events, nothing is shown."
+            fields:
+              - { label: Title, name: title, widget: string, required: false }
+              - { label: "Link (optional)", name: link, widget: string, required: false, hint: "A web address to link the title to, such as a Facebook event." }
+              - { label: "Dates, times and place", name: details, widget: text, required: false, hint: "One line per row." }
+          - { label: "Reach Out title", name: reach_heading, widget: string, required: false }
+          - { label: "Reach Out message", name: reach_intro, widget: text, required: false }
+          - { label: "Shopping question", name: reach_store_prompt, widget: string, required: false }
+          - { label: "Shopping link words", name: reach_store_link_text, widget: string, required: false, hint: "These words link to the online store address above." }

@@ -457,3 +457,16 @@ body #page-container .et_pb_section .preset--group--divi-button--divi-button--h1
 @media (max-width: 600px) {
     .footer-signup-form .footer-signup-fields { grid-template-columns: 1fr; }
 }
+
+/* About page carousel: Divi only styled the original 11 photos, so size every slide the same way
+   (photos added in the editor included). The crop point comes from each photo's inline style. */
+.et_pb_group_carousel .et_pb_group_carousel_slide .et_pb_image,
+.et_pb_group_carousel .et_pb_group_carousel_slide .et_pb_image .et_pb_image_wrap,
+.et_pb_group_carousel .et_pb_group_carousel_slide .et_pb_image img {
+    width: 100%;
+    max-width: 100% !important;
+}
+.et_pb_group_carousel .et_pb_group_carousel_slide .et_pb_image img {
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+}

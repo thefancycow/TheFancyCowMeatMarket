@@ -12,3 +12,23 @@ body { margin: 0; font-family: Roboto, Arial, sans-serif; color: #000; backgroun
 .awards-preview ul { margin: 0; padding-left: 1.2rem; }
 .awards-preview li { margin: .35rem 0; font-weight: 700; font-size: 1.1rem; }
 .empty { color: #656565; font-style: italic; }
+
+/* About Us carousel: photos appear in a wide frame, cropped around the chosen point. */
+.about-preview .carousel-main, .about-preview .carousel-thumbs { margin: 1rem; }
+.about-preview .carousel-main img { aspect-ratio: 5 / 4; object-fit: cover; }
+.about-preview .carousel-thumbs img { width: 70px; height: 56px; }
+
+/* Contact page preview. */
+.contact-preview { padding-bottom: 1rem; }
+.contact-columns { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 2rem; padding: 1rem; }
+@media (max-width: 600px) { .contact-columns { grid-template-columns: 1fr; } }
+.contact-preview h3 { margin: 0 0 .75rem; font: 2rem/1.2 Georgia, serif; color: #353132; }
+.contact-preview p { margin: 0 0 1rem; line-height: 1.5; }
+.contact-preview a { color: #e40187; }
+.contact-map-stub { display: grid; place-items: center; min-height: 160px; background: #eee; color: #777; font-size: .9rem; }
+
+/* Testimonials in the Home page preview. */
+.testimonials-preview { padding: 0 1rem 1rem; }
+.testimonials-preview h4 { margin: 0 0 .5rem; font-size: 1.1rem; color: #353132; }
+.testimonials-preview blockquote { margin: 0 0 .75rem; padding: .75rem 1rem; background: #353132; color: #fff; border-radius: 4px; }
+.testimonials-preview blockquote p { margin: .4rem 0 0; font-size: .9rem; line-height: 1.45; }
