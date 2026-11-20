@@ -204,8 +204,6 @@ const renderers = {
         ]))),
     subscribe_heading: (s) => (s.subscribe_heading ? `<h1 class="et_pb_module_header">${esc(s.subscribe_heading)}</h1>` : ""),
     subscribe_text: (s) => (s.subscribe_text ? `<p style="text-align: center;">${esc(s.subscribe_text)}</p>\n` : ""),
-    badge: (s) => (s.show_barn2door_badge === false ? "" :
-        `<a href="https://www.barn2door.com" rel="noopener" target="_blank"><img alt="Barn2Door" decoding="async" src="https://s3-us-west-2.amazonaws.com/images.barn2door.com/s/images/managed_by_logo_black.png" style="width:140px; display: block; margin: auto auto;"/></a>`),
     mailchimp_hidden: (s) => {
         const mc = mailchimp(s);
         const honeypot = mc ? mc.honeypot : "b_383abebeb1ac706862b05a65e_4372fe23cf"; // address not readable: keep the last known name
@@ -264,12 +262,51 @@ const renderers = {
 const siteRegions = [
     "logo", "shop_button", "shop_link", "shop_mobile",
     "social_facebook_header", "social_instagram_header", "social_facebook_footer", "social_instagram_footer",
-    "subscribe_heading", "subscribe_text", "badge", "mailchimp_hidden",
+    "subscribe_heading", "subscribe_text", "mailchimp_hidden",
 ];
 
 // Pieces of <head> that are rewritten from the search descriptions (no markers: they are attribute values).
-const patchHead = (html, seo) => {
+// Width, height and type of a PNG, JPEG or WebP file, read from its header (no image library needed).
+const imageInfo = (p) => {
+    try {
+        const b = fs.readFileSync(rootPath(p).slice(2));
+        if (b.readUInt32BE(0) === 0x89504e47) return { width: b.readUInt32BE(16), height: b.readUInt32BE(20), type: "image/png" };
+        if (b.toString("ascii", 0, 4) === "RIFF" && b.toString("ascii", 8, 12) === "WEBP") {
+            const kind = b.toString("ascii", 12, 16);
+            if (kind === "VP8 ") return { width: b.readUInt16LE(26) & 0x3fff, height: b.readUInt16LE(28) & 0x3fff, type: "image/webp" };
+            if (kind === "VP8L") return { width: 1 + (b[21] | ((b[22] & 0x3f) << 8)), height: 1 + ((b[22] >> 6) | (b[23] << 2) | ((b[24] & 0xf) << 10)), type: "image/webp" };
+            if (kind === "VP8X") return { width: 1 + (b[24] | (b[25] << 8) | (b[26] << 16)), height: 1 + (b[27] | (b[28] << 8) | (b[29] << 16)), type: "image/webp" };
+        }
+        if (b[0] === 0xff && b[1] === 0xd8) {
+            for (let i = 2; i < b.length - 9;) {
+                if (b[i] !== 0xff) { i++; continue; }
+                const marker = b[i + 1];
+                if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+                    return { width: b.readUInt16BE(i + 7), height: b.readUInt16BE(i + 5), type: "image/jpeg" };
+                }
+                i += 2 + b.readUInt16BE(i + 2);
+            }
+        }
+    } catch { /* unreadable image: leave the size tags as they are */ }
+    return null;
+};
+
+const patchHead = (html, seo, origin) => {
     if (!seo) return html;
+    if (seo.image && origin) {
+        const url = esc(origin.replace(/\/+$/, "") + rootPath(seo.image).slice(1));
+        const info = imageInfo(seo.image);
+        const sw = (re, to) => html = html.replace(re, () => to);
+        sw(/<meta content="[^"]*" property="og:image"\/>/, `<meta content="${url}" property="og:image"/>`);
+        sw(/<meta content="[^"]*" property="og:image:secure_url"\/>/, `<meta content="${url}" property="og:image:secure_url"/>`);
+        sw(/<meta content="[^"]*" name="twitter:image"\/>/, `<meta content="${url}" name="twitter:image"/>`);
+        if (seo.image_alt) sw(/<meta content="[^"]*" property="og:image:alt"\/>/, `<meta content="${esc(seo.image_alt)}" property="og:image:alt"/>`);
+        if (info) {
+            sw(/<meta content="[^"]*" property="og:image:width"\/>/, `<meta content="${info.width}" property="og:image:width"/>`);
+            sw(/<meta content="[^"]*" property="og:image:height"\/>/, `<meta content="${info.height}" property="og:image:height"/>`);
+            sw(/<meta content="[^"]*" property="og:image:type"\/>/, `<meta content="${info.type}" property="og:image:type"/>`);
+        }
+    }
     const title = esc(seo.title);
     const desc = esc(seo.description);
     const swap = (re, to) => html = html.replace(re, () => to);
@@ -348,7 +385,7 @@ for (const page of pages) {
     if (page.page_social) siteList.push("social_facebook_page", "social_instagram_page");
     for (const name of siteList) html = fill(html, name, renderers[name](site, page.prefix), page.file);
 
-    html = patchHead(html, site.seo?.[page.seo]);
+    html = patchHead(html, site.seo?.[page.seo], site.site_url);
     html = patchForms(html, site);
     fs.writeFileSync(page.file, html);
     console.log(`Updated ${page.file} from ${page.content} and content/site.json`);

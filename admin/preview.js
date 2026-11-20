@@ -211,6 +211,7 @@
       var s = toPlain(this.props.entry.get("data")) || {};
       var logo = s.logo || {};
       var seo = s.seo || {};
+      var self = this;
       var pages = [["home", "Home page"], ["about", "About page"], ["products", "Products page"], ["contact", "Contact page"]];
       return h("div", { className: "site-preview" },
         h("p", { className: "preview-note" }, "Preview: a sketch of the header and footer, and how pages appear in Google."),
@@ -230,6 +231,7 @@
             return h("div", { key: p[0], className: "serp" },
               h("div", { className: "serp-title" }, d.title || "(no title)"),
               h("div", { className: "serp-desc" }, d.description || ""),
+              d.image ? h("img", { className: "serp-image", src: makePhotoUrl(self.props.getAsset)(d.image), alt: d.image_alt || "" }) : null,
               h("div", { className: "serp-count" }, p[1] + ": title " + String(d.title || "").length + " characters, description " + String(d.description || "").length));
           })));
     },

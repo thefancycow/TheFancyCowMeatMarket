@@ -69,3 +69,4 @@ body { margin: 0; font-family: Roboto, Arial, sans-serif; color: #000; backgroun
 .serp-title { color: #1a0dab; font-size: 1.15rem; }
 .serp-desc { color: #4d5156; font-size: .9rem; line-height: 1.4; }
 .serp-count { margin-top: .25rem; color: #777; font-size: .75rem; }
+.serp-image { display: block; width: 100%; max-width: 360px; margin-top: .5rem; border: 1px solid #ddd; border-radius: 4px; }

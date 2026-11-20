@@ -16,23 +16,31 @@
   "popup_text": "Be the first to know about new beef, pork, and lamb arrivals, sales, and exclusive offers.",
   "mailchimp_form_url": "https://hsgarn.us22.list-manage.com/subscribe/post?u=383abebeb1ac706862b05a65e&id=4372fe23cf&f_id=0048c2e1f0",
   "mailchimp_tag": "620",
-  "show_barn2door_badge": true,
   "seo": {
     "home": {
       "title": "The Fancy Cow | High-Quality Meats | Somerville TN",
-      "description": "The Fancy Cow Meat Market offers premium Black Angus beef and Duroc/Berkshire pork from Somerville, TN. Shop farm-fresh meats and local goods online."
+      "description": "The Fancy Cow Meat Market offers premium Black Angus beef and Duroc/Berkshire pork from Somerville, TN. Shop farm-fresh meats and local goods online.",
+      "image": "/assets/uploads/share-home.png",
+      "image_alt": "High-Quality Meats"
     },
     "about": {
       "title": "About | Family-Owned and Operated | Faith & Hard Work | The Fancy Cow",
-      "description": "Roberson’s Family Farm in Somerville, TN shares a faith- and family-driven story behind The Fancy Cow Meat Market, offering honest farm-to-table meats."
+      "description": "Roberson’s Family Farm in Somerville, TN shares a faith- and family-driven story behind The Fancy Cow Meat Market, offering honest farm-to-table meats.",
+      "image": "/assets/uploads/share-about.webp",
+      "image_alt": "Family portrait in a grassy field during sunset, featuring four adults and two children dressed in cowboy attire, with cows grazing in the background and trees lining the horizon."
     },
     "products": {
       "title": "Products | High-Quality Meats & Poultry | Lamb & Goat | The Fancy Cow",
-      "description": "The Fancy Cow Meat Market in Somerville, TN offers USDA-processed beef, pork, goat, lamb, and chicken. Shop bulk boxes, cuts, and farm-fresh meats online."
+      "description": "The Fancy Cow Meat Market in Somerville, TN offers USDA-processed beef, pork, goat, lamb, and chicken. Shop bulk boxes, cuts, and farm-fresh meats online.",
+      "image": "/assets/uploads/share-products.webp",
+      "image_alt": "Assorted cuts of raw meat displayed on wooden chopping boards, including pork chops, ribs, and steaks, arranged on a dark textured surface. Ideal for a butcher shop or culinary blog."
     },
     "contact": {
       "title": "Contact The Fancy Cow | Somerville, TN Farm",
-      "description": "Contact The Fancy Cow in Somerville, Tennessee for questions about our farm, products, or orders. Reach out today—we’d love to connect. — The Fancy Cow in Somerville TN"
+      "description": "Contact The Fancy Cow in Somerville, Tennessee for questions about our farm, products, or orders. Reach out today—we’d love to connect. — The Fancy Cow in Somerville TN",
+      "image": "/assets/uploads/share-contact.jpeg",
+      "image_alt": "Family walking hand-in-hand in a grassy field at sunset, wearing cowboy hats and western attire, with a vibrant sky and trees in the background."
     }
-  }
+  },
+  "site_url": "https://thefancycowmeatmarket.com"
 }
