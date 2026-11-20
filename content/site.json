@@ -1,0 +1,38 @@
+{
+  "logo": {
+    "image": "/assets/uploads/TheFancyCow-thefancycowlogo-e5247fc303.webp",
+    "alt": "A black cow wearing a pink tiara, featured prominently in a colorful graphic design for Roberson's Family Farm, established in 2019. The image promotes the farm's motto \"From Our Farm to Your Table,\" highlighting its focus on fresh, local produce.",
+    "srcset": "/assets/uploads/TheFancyCow-thefancycowlogo-e5247fc303.webp 1500w, /assets/uploads/TheFancyCow-thefancycowlogo-1280x698-44e3275321.webp 1280w, /assets/uploads/TheFancyCow-thefancycowlogo-980x534-d73ea2d3d1.webp 980w, /assets/uploads/TheFancyCow-thefancycowlogo-480x262-9565b18c3c.webp 480w",
+    "width": "1500",
+    "height": "818"
+  },
+  "shop_text": "Shop",
+  "store_url": "https://app.barn2door.com/thefancycowmeatmarket/all",
+  "facebook_url": "https://www.facebook.com/robersonsfamilyfarm?mibextid=wwXIfr&rdid=vt85S1JsOW140RJ7&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1BnLDGvFjF%2F%3Fmibextid%3DwwXIfr#",
+  "instagram_url": "https://www.instagram.com/the_fancy_cow_meat_market/",
+  "subscribe_heading": "Subscribe",
+  "subscribe_text": "Sign up with your email address to receive news and updates.",
+  "popup_heading": "Join Our Newsletter!",
+  "popup_text": "Be the first to know about new beef, pork, and lamb arrivals, sales, and exclusive offers.",
+  "mailchimp_form_url": "https://hsgarn.us22.list-manage.com/subscribe/post?u=383abebeb1ac706862b05a65e&id=4372fe23cf&f_id=0048c2e1f0",
+  "mailchimp_tag": "620",
+  "show_barn2door_badge": true,
+  "seo": {
+    "home": {
+      "title": "The Fancy Cow | High-Quality Meats | Somerville TN",
+      "description": "The Fancy Cow Meat Market offers premium Black Angus beef and Duroc/Berkshire pork from Somerville, TN. Shop farm-fresh meats and local goods online."
+    },
+    "about": {
+      "title": "About | Family-Owned and Operated | Faith & Hard Work | The Fancy Cow",
+      "description": "Roberson’s Family Farm in Somerville, TN shares a faith- and family-driven story behind The Fancy Cow Meat Market, offering honest farm-to-table meats."
+    },
+    "products": {
+      "title": "Products | High-Quality Meats & Poultry | Lamb & Goat | The Fancy Cow",
+      "description": "The Fancy Cow Meat Market in Somerville, TN offers USDA-processed beef, pork, goat, lamb, and chicken. Shop bulk boxes, cuts, and farm-fresh meats online."
+    },
+    "contact": {
+      "title": "Contact The Fancy Cow | Somerville, TN Farm",
+      "description": "Contact The Fancy Cow in Somerville, Tennessee for questions about our farm, products, or orders. Reach out today—we’d love to connect. — The Fancy Cow in Somerville TN"
+    }
+  }
+}

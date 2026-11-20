@@ -205,7 +205,38 @@
     },
   });
 
+  // Site-wide: a sketch of the header and footer, then how each page looks in a Google result.
+  var SitePreview = createClass({
+    render: function () {
+      var s = toPlain(this.props.entry.get("data")) || {};
+      var logo = s.logo || {};
+      var seo = s.seo || {};
+      var pages = [["home", "Home page"], ["about", "About page"], ["products", "Products page"], ["contact", "Contact page"]];
+      return h("div", { className: "site-preview" },
+        h("p", { className: "preview-note" }, "Preview: a sketch of the header and footer, and how pages appear in Google."),
+        h("div", { className: "site-header" },
+          logo.image ? h("img", { src: makePhotoUrl(this.props.getAsset)(logo.image), alt: logo.alt || "" }) : null,
+          h("span", null, "Home  About  Products  Contact"),
+          s.facebook_url ? h("span", null, "Facebook") : null,
+          s.instagram_url ? h("span", null, "Instagram") : null,
+          s.store_url && s.shop_text ? h("span", { className: "product-button" }, s.shop_text) : null),
+        h("div", { className: "site-footer" },
+          s.subscribe_heading ? h("h3", null, s.subscribe_heading) : null,
+          s.subscribe_text ? h("p", null, s.subscribe_text) : null,
+          h("p", { className: "empty" }, "First Name  |  Last Name  |  Email  |  Sign-Up")),
+        h("div", { className: "serp-list" },
+          pages.map(function (p) {
+            var d = seo[p[0]] || {};
+            return h("div", { key: p[0], className: "serp" },
+              h("div", { className: "serp-title" }, d.title || "(no title)"),
+              h("div", { className: "serp-desc" }, d.description || ""),
+              h("div", { className: "serp-count" }, p[1] + ": title " + String(d.title || "").length + " characters, description " + String(d.description || "").length));
+          })));
+    },
+  });
+
   CMS.registerPreviewTemplate("home", HomePreview);
+  CMS.registerPreviewTemplate("site", SitePreview);
   CMS.registerPreviewTemplate("products", ProductsPreview);
   CMS.registerPreviewTemplate("about", AboutPreview);
   CMS.registerPreviewTemplate("contact", ContactPreview);

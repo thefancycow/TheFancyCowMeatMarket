@@ -58,3 +58,14 @@ body { margin: 0; font-family: Roboto, Arial, sans-serif; color: #000; backgroun
 .home-block p, .home-block li { line-height: 1.5; }
 .home-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; padding: 1rem; }
 .home-strip img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+
+/* Site-wide preview. */
+.site-header { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding: 1rem; border-bottom: 1px solid #ddd; }
+.site-header img { height: 56px; width: auto; }
+.site-footer { padding: 1rem; background: #353132; color: #fff; text-align: center; }
+.site-footer h3 { margin: 0 0 .5rem; font: 1.6rem/1.2 Georgia, serif; }
+.serp-list { padding: 1rem; }
+.serp { margin-bottom: 1.25rem; max-width: 600px; }
+.serp-title { color: #1a0dab; font-size: 1.15rem; }
+.serp-desc { color: #4d5156; font-size: .9rem; line-height: 1.4; }
+.serp-count { margin-top: .25rem; color: #777; font-size: .75rem; }

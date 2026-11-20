@@ -168,6 +168,54 @@ const renderers = {
 
     awards_button: (c, prefix) => anchor(5, c.awards_button?.text, c.awards_button?.url, prefix),
 
+    // ---- site-wide parts, repeated on every page (header, footer, popup, Mailchimp)
+    logo: (s, prefix) => {
+        const p = s.logo;
+        if (!p?.image) return "";
+        const same = resizedVersions(p);
+        const srcset = same ? ` srcset="${esc(sitePathSrcset(p.srcset, prefix))}" sizes="(max-width: 980px) 480px, 1280px"` : "";
+        const dims = same && p.width && p.height ? ` height="${esc(p.height)}" width="${esc(p.width)}"` : "";
+        return `<img alt="${esc(p.alt)}" decoding="async"${dims} loading="lazy" src="${esc(sitePath(p.image, prefix))}"${srcset}/>`;
+    },
+    shop_button: (s, prefix) => {
+        const { href } = linkHref(s.store_url, prefix);
+        return href && s.shop_text
+            ? `<a class="et_pb_button_0_tb_header et_pb_button et_pb_bg_layout_dark et_pb_module et_flex_module ${buttonPreset(1)}" href="${href}" rel="noopener" target="_blank">${esc(s.shop_text)}</a>`
+            : "";
+    },
+    shop_link: (s, prefix) => {
+        const { href } = linkHref(s.store_url, prefix);
+        return href && s.shop_text ? `<a href="${href}" rel="noopener" target="_blank">${esc(s.shop_text)}</a>` : "";
+    },
+    shop_mobile: (s, prefix) => {
+        const { href } = linkHref(s.store_url, prefix);
+        return href && s.shop_text ? `<a class="" href="${href}">${esc(s.shop_text)}</a>` : "";
+    },
+    ...Object.fromEntries(["facebook", "instagram"].flatMap((kind) =>
+        [["header", "_tb_header"], ["footer", "_tb_footer"], ["page", ""]].map(([where, suffix]) => [
+            `social_${kind}_${where}`,
+            (s) => {
+                const url = String(s[`${kind}_url`] ?? "").trim();
+                if (!isUrl(url)) return "";
+                const label = kind === "facebook" ? "Facebook" : "Instagram";
+                return `<li class="et_pb_social_media_follow_network_${kind === "facebook" ? 0 : 1}${suffix} et_pb_social_media_follow_network et_pb_social_icon et_pb_social_network_link et-social-${kind} et_pb_module et_flex_module preset--group--divi-social-media-follow-network--divi-button--hi917qs--default">` +
+                    `<a class="icon" href="${esc(url)}" rel="noopener" target="_blank" title="Follow on ${label}"><span class="et_pb_social_media_follow_network_name">Follow</span></a></li>`;
+            },
+        ]))),
+    subscribe_heading: (s) => (s.subscribe_heading ? `<h1 class="et_pb_module_header">${esc(s.subscribe_heading)}</h1>` : ""),
+    subscribe_text: (s) => (s.subscribe_text ? `<p style="text-align: center;">${esc(s.subscribe_text)}</p>\n` : ""),
+    badge: (s) => (s.show_barn2door_badge === false ? "" :
+        `<a href="https://www.barn2door.com" rel="noopener" target="_blank"><img alt="Barn2Door" decoding="async" src="https://s3-us-west-2.amazonaws.com/images.barn2door.com/s/images/managed_by_logo_black.png" style="width:140px; display: block; margin: auto auto;"/></a>`),
+    mailchimp_hidden: (s) => {
+        const mc = mailchimp(s);
+        const honeypot = mc ? mc.honeypot : "b_383abebeb1ac706862b05a65e_4372fe23cf"; // address not readable: keep the last known name
+        const tag = String(s.mailchimp_tag ?? "").trim();
+        return (/^\d+$/.test(tag) ? `<input type="hidden" name="tags" value="${tag}">` : "") +
+            `<div style="position:absolute;left:-5000px" aria-hidden="true"><input type="text" name="${esc(honeypot)}" tabindex="-1" value=""></div>`;
+    },
+    popup_heading: (s) => esc(s.popup_heading),
+    popup_text: (s) => esc(s.popup_text),
+
     page_title: (p) => (p.page_title ? `<h1 class="et_pb_module_header">${esc(p.page_title)}</h1>` : ""),
 
     products: (p, prefix) => (p.products || []).filter((x) => x.title || x.text || x.image).map((x, pos) => {
@@ -212,24 +260,96 @@ const renderers = {
         ).join("") + "</ul>",
 };
 
-const pages = [
-    { file: "index.html", prefix: "./", content: "content/home.json", regions: ["hero_title", "hero_button", "mission_heading", "mission_text", "who_image", "who_heading", "who_text", "who_button", "strip", "wwd_heading", "wwd_left", "wwd_right", "wwd_button", "gallery", "awards", "awards_button", "tm_heading", "tm_review", "tm_button", "testimonials", "practices_image", "practices_text", "practices_button"] },
-    { file: "contact/index.html", prefix: "../", content: "content/contact.json", regions: ["store_heading", "store_details", "reach_heading", "reach_text"] },
-    { file: "products/index.html", prefix: "../", content: "content/products.json", regions: ["page_title", "products", "faq_heading", "faqs"] },
-    { file: "about/index.html", prefix: "../", content: "content/about.json", regions: ["carousel"] },
+// Site-wide settings (header, footer, popup, search descriptions, Mailchimp) apply to every page.
+const siteRegions = [
+    "logo", "shop_button", "shop_link", "shop_mobile",
+    "social_facebook_header", "social_instagram_header", "social_facebook_footer", "social_instagram_footer",
+    "subscribe_heading", "subscribe_text", "badge", "mailchimp_hidden",
 ];
+
+// Pieces of <head> that are rewritten from the search descriptions (no markers: they are attribute values).
+const patchHead = (html, seo) => {
+    if (!seo) return html;
+    const title = esc(seo.title);
+    const desc = esc(seo.description);
+    const swap = (re, to) => html = html.replace(re, () => to);
+    if (seo.title) {
+        swap(/<title>[^<]*<\/title>/, `<title>${title}</title>`);
+        swap(/<meta content="[^"]*" property="og:title"\/>/, `<meta content="${title}" property="og:title"/>`);
+        swap(/<meta content="[^"]*" name="twitter:title"\/>/, `<meta content="${title}" name="twitter:title"/>`);
+    }
+    if (seo.description) {
+        swap(/<meta content="[^"]*" name="description"\/>/, `<meta content="${desc}" name="description"/>`);
+        swap(/<meta content="[^"]*" property="og:description"\/>/, `<meta content="${desc}" property="og:description"/>`);
+        swap(/<meta content="[^"]*" name="twitter:description"\/>/, `<meta content="${desc}" name="twitter:description"/>`);
+    }
+    return html;
+};
+
+// Mailchimp: accept the form address (".../subscribe/post?u=...&id=...") or the hosted signup page address
+// (".../subscribe?u=...&id=...") and point every signup form at it.
+const mailchimp = (site) => {
+    try {
+        const url = new URL(String(site.mailchimp_form_url || "").trim());
+        const u = url.searchParams.get("u");
+        const id = url.searchParams.get("id");
+        if (!u || !id || !/^[\w.-]+$/.test(u + id)) return null;
+        const f = url.searchParams.get("f_id");
+        return {
+            action: `${url.origin}/subscribe/post?u=${u}&id=${id}${f ? `&f_id=${f}` : ""}`,
+            honeypot: `b_${u}_${id}`,
+        };
+    } catch {
+        return null;
+    }
+};
+const patchForms = (html, site) => {
+    const mc = mailchimp(site);
+    if (!mc) return html;
+    return html.replace(/(<form class="newsletter-form[^"]*" action=")[^"]*(")/g, (m, a, b) => a + esc(mc.action) + b);
+};
+
+const pages = [
+    { file: "index.html", prefix: "./", seo: "home", popup: true, content: "content/home.json", regions: ["hero_title", "hero_button", "mission_heading", "mission_text", "who_image", "who_heading", "who_text", "who_button", "strip", "wwd_heading", "wwd_left", "wwd_right", "wwd_button", "gallery", "awards", "awards_button", "tm_heading", "tm_review", "tm_button", "testimonials", "practices_image", "practices_text", "practices_button"] },
+    { file: "contact/index.html", prefix: "../", seo: "contact", page_social: true, content: "content/contact.json", regions: ["store_heading", "store_details", "reach_heading", "reach_text"] },
+    { file: "products/index.html", prefix: "../", seo: "products", content: "content/products.json", regions: ["page_title", "products", "faq_heading", "faqs"] },
+    { file: "about/index.html", prefix: "../", seo: "about", content: "content/about.json", regions: ["carousel"] },
+];
+
+// Replace the content between every pair of markers named `name` (a region may appear more than once).
+function fill(html, name, render, file) {
+    const start = `<!-- content:${name}:start -->`;
+    const end = `<!-- content:${name}:end -->`;
+    let out = "";
+    let pos = 0;
+    let count = 0;
+    for (;;) {
+        const from = html.indexOf(start, pos);
+        if (from === -1) break;
+        const to = html.indexOf(end, from);
+        if (to === -1) throw new Error(`Missing end marker for "${name}" in ${file}`);
+        out += html.slice(pos, from + start.length) + render + html.slice(to, to + end.length);
+        pos = to + end.length;
+        count++;
+    }
+    if (!count) throw new Error(`Markers for "${name}" not found in ${file}`);
+    return out + html.slice(pos);
+}
+
+const site = JSON.parse(fs.readFileSync("content/site.json", "utf8"));
 
 for (const page of pages) {
     const data = JSON.parse(fs.readFileSync(page.content, "utf8"));
     let html = fs.readFileSync(page.file, "utf8");
-    for (const name of page.regions) {
-        const start = `<!-- content:${name}:start -->`;
-        const end = `<!-- content:${name}:end -->`;
-        const from = html.indexOf(start);
-        const to = html.indexOf(end);
-        if (from === -1 || to === -1 || to < from) throw new Error(`Markers for "${name}" not found in ${page.file}`);
-        html = html.slice(0, from + start.length) + renderers[name](data, page.prefix) + html.slice(to);
-    }
+    for (const name of page.regions) html = fill(html, name, renderers[name](data, page.prefix), page.file);
+
+    const siteList = [...siteRegions];
+    if (page.popup) siteList.push("popup_heading", "popup_text");
+    if (page.page_social) siteList.push("social_facebook_page", "social_instagram_page");
+    for (const name of siteList) html = fill(html, name, renderers[name](site, page.prefix), page.file);
+
+    html = patchHead(html, site.seo?.[page.seo]);
+    html = patchForms(html, site);
     fs.writeFileSync(page.file, html);
-    console.log(`Updated ${page.file} from ${page.content}`);
+    console.log(`Updated ${page.file} from ${page.content} and content/site.json`);
 }
