@@ -1,0 +1,28 @@
+# Secrets and credentials: never commit these
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+id_rsa*
+id_ed25519*
+credentials*.json
+secrets*
+
+# Dependencies and tooling
+node_modules/
+npm-debug.log*
+package-lock.json.bak
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs, backups and scratch files
+*.log
+*.bak
+*.tmp
+*.swp
