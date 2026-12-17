@@ -1,7 +1,7 @@
 # Sveltia CMS configuration: the editor opens at <site>/admin/
 backend:
   name: github
-  repo: OWNER/REPO # TODO: replace with the GitHub account and repository name, e.g. fancycow/website
+  repo: thefancycow/TheFancyCowMeatMarket
   branch: main
 
 media_folder: assets/uploads # where new photos are saved
